@@ -1,0 +1,13 @@
+# Copier ce fichier en "application.local.properties" (ignoré par Git) et le compléter.
+# Vous pouvez aussi utiliser des variables d'environnement (SUNU_DB_PASSWORD, SUNU_SMTP_USER, SUNU_SMTP_PASSWORD…).
+
+# Mot de passe de l'utilisateur MySQL applicatif (généré par database/installer-base.ps1)
+db.password=
+
+# Envoi réel d'emails via Gmail :
+# 1. Activer la validation en 2 étapes sur le compte Google expéditeur
+# 2. Créer un "mot de passe d'application" : https://myaccount.google.com/apppasswords
+# 3. Renseigner ci-dessous puis passer email.mode=smtp
+email.mode=console
+smtp.user=votre.adresse@gmail.com
+smtp.password=

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Accueil › Aujourd'hui : bandeau de bienvenue, indicateurs du jour et planning des rendez-vous (arrivées au guichet). -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.RendezVousDuJourController" spacing="20">
+
+    <Bandeau fx:id="bandeau"/>
+    <!-- Bandeau, indicateurs et planning, remplis par le contrôleur -->
+    <VBox fx:id="contenu" spacing="20">
+        <ProgressIndicator/>
+    </VBox>
+</VBox>

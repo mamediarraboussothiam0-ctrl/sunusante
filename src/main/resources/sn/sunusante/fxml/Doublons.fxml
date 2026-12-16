@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Administration › Doublons de dossiers : fusionner, ou écarter (personnes différentes). -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.DoublonsController" spacing="16">
+
+    <Label text="Doublons de dossiers" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <Label text="Dossiers créés en ligne qui ressemblent à un dossier existant (même nom, même date de naissance). Vérifiez avec le patient avant de fusionner. Rien n'est jamais supprimé."
+           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <Bandeau fx:id="bandeau"/>
+    <!-- Une carte par doublon, remplie par le contrôleur -->
+    <VBox fx:id="liste" spacing="12"/>
+</VBox>

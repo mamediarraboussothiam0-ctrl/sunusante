@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<!-- Espace de l'administration : tableau de bord, médecins, référentiels, comptes, doublons, paramètres, audit. -->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sn.sunusante.controller.EspaceAdminController" styleClass="espace, espace-admin">
+    <fx:define>
+        <ToggleGroup fx:id="menu"/>
+    </fx:define>
+
+    <left>
+        <VBox spacing="6" styleClass="barre-laterale" prefWidth="240">
+            <HBox spacing="12" alignment="CENTER_LEFT" styleClass="entete-barre">
+                <StackPane styleClass="logo-barre">
+                    <FontIcon iconLiteral="mdal-local_hospital" styleClass="logo-barre-icone"/>
+                </StackPane>
+                <VBox spacing="1">
+                    <Label text="SunuSanté" styleClass="logo"/>
+                    <Label fx:id="roleEspace" text="Administration" styleClass="role-espace"/>
+                </VBox>
+            </HBox>
+            <Label text="MENU" styleClass="titre-menu"/>
+            <VBox spacing="4">
+                <ToggleButton fx:id="entreeTableau" text="Tableau de bord" styleClass="entree-menu" toggleGroup="$menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#allerTableau">
+                    <graphic><FontIcon iconLiteral="mdal-dashboard" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+                <ToggleButton text="Médecins" styleClass="entree-menu" toggleGroup="$menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#allerMedecins">
+                    <graphic><FontIcon iconLiteral="mdmz-person_add" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+                <ToggleButton text="Agents" styleClass="entree-menu" toggleGroup="$menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#allerAgents">
+                    <graphic><FontIcon iconLiteral="mdal-assignment_ind" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+                <ToggleButton text="Spécialités et services" styleClass="entree-menu" toggleGroup="$menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#allerReferentiels">
+                    <graphic><FontIcon iconLiteral="mdal-local_hospital" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+                <ToggleButton text="Comptes" styleClass="entree-menu" toggleGroup="$menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#allerComptes">
+                    <graphic><FontIcon iconLiteral="mdmz-people" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+                <ToggleButton text="Paramètres" styleClass="entree-menu" toggleGroup="$menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#allerParametres">
+                    <graphic><FontIcon iconLiteral="mdmz-settings" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+                <ToggleButton text="Journal d'audit" styleClass="entree-menu" toggleGroup="$menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#allerAudit">
+                    <graphic><FontIcon iconLiteral="mdmz-policy" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS"/>
+            <HBox fx:id="carteUtilisateur" spacing="10" alignment="CENTER_LEFT" styleClass="carte-utilisateur">
+                <VBox spacing="1" HBox.hgrow="ALWAYS">
+                    <Label fx:id="nomUtilisateur" styleClass="nom-utilisateur" wrapText="true"/>
+                    <Label text="Connecté" styleClass="etat-utilisateur"/>
+                </VBox>
+            </HBox>
+            <Button text="Se déconnecter" styleClass="bouton-menu" maxWidth="Infinity" onAction="#deconnecter">
+                <graphic><FontIcon iconLiteral="mdal-log_out" iconSize="18" styleClass="icone"/></graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fx:id="zone" fitToWidth="true" styleClass="sans-bordure"/>
+    </center>
+</BorderPane>

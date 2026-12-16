@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import sn.sunusante.controller.Bandeau?>
+<?import sn.sunusante.controller.Champ?>
+
+<!-- Mot de passe oublié : email → code reçu + nouveau mot de passe. Réponse identique que le compte existe ou non. -->
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.MotDePasseOublieController" styleClass="ecran-auth">
+
+    <fx:include source="PanneauMarque.fxml"/>
+
+    <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="sans-bordure, fond-auth" HBox.hgrow="ALWAYS">
+        <StackPane alignment="CENTER" styleClass="fond-auth">
+            <padding><Insets top="32" right="32" bottom="32" left="32"/></padding>
+
+            <VBox spacing="14" alignment="TOP_CENTER" maxWidth="460">
+                <VBox styleClass="carte-auth" fillWidth="true">
+                    <Region styleClass="lisere-auth" minHeight="6" prefHeight="6"/>
+
+                    <VBox spacing="14" styleClass="carte-auth-corps">
+                        <Button text="Retour à la connexion" styleClass="bouton-lien" onAction="#retour">
+                            <graphic><FontIcon iconLiteral="mdal-arrow_back" styleClass="icone"/></graphic>
+                        </Button>
+                        <HBox spacing="14" alignment="CENTER_LEFT">
+                            <StackPane styleClass="badge-auth">
+                                <FontIcon iconLiteral="mdmz-vpn_key" styleClass="badge-auth-icone"/>
+                            </StackPane>
+                            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                <Label text="Mot de passe oublié" styleClass="titre-auth" wrapText="true" minHeight="-Infinity"/>
+                                <Label fx:id="sousTitre" text="Recevez un code par email pour choisir votre mot de passe."
+                                       styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+                            </VBox>
+                        </HBox>
+                        <Region styleClass="separateur-auth" minHeight="1" prefHeight="1"/>
+
+                        <Bandeau fx:id="bandeau"/>
+                        <Champ libelle="Adresse email de votre compte">
+                            <StackPane alignment="CENTER_LEFT" styleClass="champ-icone">
+                                <TextField fx:id="email" promptText="prenom.nom@gmail.com"/>
+                                <FontIcon iconLiteral="mdal-email" styleClass="icone-champ" mouseTransparent="true"/>
+                            </StackPane>
+                        </Champ>
+                        <Button fx:id="envoyer" text="Recevoir un code" styleClass="bouton-primaire, bouton-auth" defaultButton="true"
+                                maxWidth="Infinity" minWidth="-Infinity" onAction="#envoyer">
+                            <graphic><FontIcon iconLiteral="mdmz-send" styleClass="icone-blanche"/></graphic>
+                        </Button>
+
+                        <!-- Étape 2, affichée après l'envoi du code -->
+                        <VBox fx:id="etape2" spacing="12" visible="false" managed="false">
+                            <Champ libelle="Code reçu par email">
+                                <StackPane alignment="CENTER_LEFT" styleClass="champ-icone">
+                                    <TextField fx:id="code" promptText="Code à 6 chiffres"/>
+                                    <FontIcon iconLiteral="mdal-dialpad" styleClass="icone-champ" mouseTransparent="true"/>
+                                </StackPane>
+                            </Champ>
+                            <!-- Les deux mots de passe côte à côte : l'écran tient sans défiler -->
+                            <HBox spacing="12">
+                                <Champ fx:id="champMdp" libelle="Nouveau mot de passe" aide="Au moins 10 caractères."
+                                       HBox.hgrow="ALWAYS" prefWidth="10">
+                                    <StackPane alignment="CENTER_LEFT" styleClass="champ-icone">
+                                        <PasswordField fx:id="nouveau"/>
+                                        <FontIcon iconLiteral="mdal-lock" styleClass="icone-champ" mouseTransparent="true"/>
+                                    </StackPane>
+                                </Champ>
+                                <Champ libelle="Confirmation" HBox.hgrow="ALWAYS" prefWidth="10">
+                                    <StackPane alignment="CENTER_LEFT" styleClass="champ-icone">
+                                        <PasswordField fx:id="confirmation"/>
+                                        <FontIcon iconLiteral="mdal-lock" styleClass="icone-champ" mouseTransparent="true"/>
+                                    </StackPane>
+                                </Champ>
+                            </HBox>
+                            <Button fx:id="changer" text="Changer le mot de passe" styleClass="bouton-primaire, bouton-auth" defaultButton="true"
+                                    maxWidth="Infinity" minWidth="-Infinity" onAction="#changer">
+                                <graphic><FontIcon iconLiteral="mdal-check_circle" styleClass="icone-blanche"/></graphic>
+                            </Button>
+                        </VBox>
+
+                        <HBox fx:id="note" spacing="10" alignment="CENTER_LEFT" styleClass="note-auth">
+                            <FontIcon iconLiteral="mdal-info" styleClass="icone-note"/>
+                            <Label text="Le code est valable 15 minutes. Personne d'autre que vous ne connaîtra votre mot de passe, pas même l'administrateur."
+                                   styleClass="discret" wrapText="true" minHeight="-Infinity" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+                <HBox spacing="6" alignment="CENTER">
+                    <FontIcon iconLiteral="mdmz-verified_user" styleClass="icone-pied-auth"/>
+                    <Label text="Accès réservé au personnel · connexion sécurisée et tracée" styleClass="pied-auth"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</HBox>

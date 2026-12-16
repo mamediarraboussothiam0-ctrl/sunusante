@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!--
+    Médecin › Consultation : à gauche la colonne du dossier (DossierColonne.fxml), à droite la saisie
+    (consultation en cours) ou la lecture (consultation clôturée, complétée par des addenda).
+-->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:id="page" fx:controller="sn.sunusante.controller.ConsultationController" spacing="16">
+
+    <Button fx:id="retourJournee" text="← Retour à la journée" styleClass="bouton-lien" visible="false" managed="false"
+            onAction="#quitter"/>
+    <Bandeau fx:id="bandeau"/>
+    <!-- Bandeau patient (DossierBandeau.fxml), inséré par le contrôleur -->
+    <VBox fx:id="zoneBandeauPatient" visible="false" managed="false"/>
+
+    <HBox fx:id="corps" spacing="16" visible="false" managed="false">
+        <!-- Colonne du dossier (DossierColonne.fxml), insérée par le contrôleur -->
+        <VBox fx:id="zoneColonne" prefWidth="420" minWidth="340"/>
+
+        <VBox HBox.hgrow="ALWAYS">
+            <!-- Saisie (consultation modifiable) -->
+            <VBox fx:id="formulaire" spacing="12" visible="false" managed="false">
+                <VBox spacing="10" styleClass="carte">
+                    <HBox spacing="10" alignment="BASELINE_LEFT">
+                        <Label text="Notes cliniques" styleClass="titre-carte"/>
+                        <Label text="réservées aux médecins" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+                    </HBox>
+                    <VBox spacing="4">
+                        <Label text="Motif" styleClass="libelle"/>
+                        <TextField fx:id="motif"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Observations" styleClass="libelle"/>
+                        <TextArea fx:id="observations" promptText="Examen clinique, constantes (TA, poids, T°)…"
+                                  prefRowCount="4" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Diagnostic" styleClass="libelle"/>
+                        <TextArea fx:id="diagnostic" promptText="Diagnostic ou hypothèses" prefRowCount="2" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Traitement" styleClass="libelle"/>
+                        <TextArea fx:id="traitement" promptText="Traitement, examens demandés" prefRowCount="2" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Conclusion" styleClass="libelle"/>
+                        <TextArea fx:id="conclusion" promptText="Conclusion" prefRowCount="2" wrapText="true"/>
+                    </VBox>
+                </VBox>
+
+                <VBox spacing="10" styleClass="carte">
+                    <HBox spacing="10" alignment="BASELINE_LEFT">
+                        <Label text="Ordonnance" styleClass="titre-carte"/>
+                    </HBox>
+                    <!-- Une ligne par médicament, créée par le contrôleur -->
+                    <VBox fx:id="lignesOrdonnance" spacing="6"/>
+                    <Button text="+ Ajouter un médicament" styleClass="bouton-lien" onAction="#ajouterMedicament"/>
+                </VBox>
+
+                <VBox spacing="10" styleClass="carte">
+                    <HBox spacing="10" alignment="BASELINE_LEFT">
+                        <Label text="Pour le patient" styleClass="titre-carte"/>
+                        <Label text="conseils à lui remettre" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+                    </HBox>
+                    <TextArea fx:id="recommandations" prefRowCount="3" wrapText="true"
+                              promptText="Conseils et conduite à tenir, en mots simples (à remettre au patient)"/>
+                </VBox>
+
+                <VBox spacing="10" styleClass="carte">
+                    <HBox spacing="10" alignment="BASELINE_LEFT">
+                        <Label text="Suivi" styleClass="titre-carte"/>
+                    </HBox>
+                    <CheckBox fx:id="suivi" text="Suivi nécessaire"/>
+                    <ComboBox fx:id="creneauSuivi" maxWidth="Infinity"
+                              promptText="Choisir un créneau dans mon agenda (facultatif)"/>
+                    <ComboBox fx:id="delaiSuivi" maxWidth="Infinity" promptText="… ou fixé automatiquement dans :"/>
+                    <Label text="Choisissez un créneau précis de votre agenda, ou un délai (15 jours, 1 mois, 3 mois…) : le rendez-vous est alors fixé tout de suite sur votre premier créneau libre à partir de cette date. Dans les deux cas, donnez la date au patient ; il recevra un rappel la veille."
+                           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+                </VBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Button fx:id="enregistrer" text="Enregistrer" styleClass="bouton-secondaire" maxWidth="200"
+                            minWidth="-Infinity" onAction="#enregistrer"/>
+                    <Button fx:id="cloturer" text="Clôturer la consultation" styleClass="bouton-primaire" maxWidth="300"
+                            minWidth="-Infinity" onAction="#cloturer"/>
+                    <!-- C'est le message qui passe à la ligne, pas les boutons -->
+                    <Label fx:id="etatEnregistrement" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+                </HBox>
+            </VBox>
+
+            <!-- Lecture (consultation clôturée) -->
+            <VBox fx:id="lecture" spacing="12" visible="false" managed="false">
+                <!-- Contenu de la consultation, rempli par le contrôleur -->
+                <VBox fx:id="carteLecture" spacing="10" styleClass="carte">
+                    <HBox spacing="10" alignment="BASELINE_LEFT">
+                        <Label fx:id="titreLecture" styleClass="titre-carte"/>
+                        <Label fx:id="medecinLecture" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+                    </HBox>
+                </VBox>
+                <VBox fx:id="carteAddenda" spacing="10" styleClass="carte">
+                    <HBox spacing="10" alignment="BASELINE_LEFT">
+                        <Label text="Addenda" styleClass="titre-carte"/>
+                        <Label text="corrections et compléments datés" styleClass="discret" wrapText="true"
+                               minHeight="-Infinity"/>
+                    </HBox>
+                    <!-- Les addenda existants sont insérés ici par le contrôleur -->
+                    <TextArea fx:id="texteAddendum" promptText="Compléter la consultation (résultat reçu, précision…)"
+                              prefRowCount="3" wrapText="true"/>
+                    <Button fx:id="ajouterAddendum" text="Ajouter l'addendum" styleClass="bouton-secondaire"
+                            maxWidth="240" minWidth="-Infinity" onAction="#ajouterAddendum"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </HBox>
+
+    <ProgressIndicator fx:id="chargement"/>
+</VBox>

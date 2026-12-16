@@ -1,0 +1,589 @@
+/* =====================================================================
+   SunuSanté — thème (surcharge d'AtlantaFX Primer Light)
+   Vert santé #0F7B5F · accent jaune doux #F2B705 · alerte #C62828
+   ===================================================================== */
+.root {
+    -sunu-vert: #0F7B5F;
+    -sunu-vert-fonce: #0A5A45;
+    -sunu-vert-clair: #E6F4EF;
+    /* Nuances dérivées du vert (dégradés, menu, fonds) : redéfinies par chaque espace si besoin */
+    -sunu-vert-profond: #0A4F3D;
+    -sunu-vert-vif: #19A27D;
+    -sunu-vert-brume: #EAF4F0;
+    -sunu-menu-haut: #0E7458;
+    -sunu-menu-milieu: #0B5E48;
+    -sunu-menu-bas: #08473A;
+    -sunu-menu-icone: #9FD9C4;
+    -sunu-jaune: #F2B705;
+    -sunu-jaune-clair: #FFF6D6;
+    -sunu-rouge: #C62828;
+    -sunu-rouge-clair: #FDECEA;
+    -sunu-bleu-clair: #E8F1FB;
+    -sunu-fond: #F4F6F5;
+    -sunu-texte: #1F2A27;
+    -sunu-texte-discret: #5B6B66;
+
+    /* Couleurs d'accent d'AtlantaFX → vert */
+    -color-accent-fg: -sunu-vert;
+    -color-accent-emphasis: -sunu-vert;
+    -color-accent-muted: #8CCBB6;
+    -color-accent-subtle: -sunu-vert-clair;
+
+    -fx-font-size: 14px;
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+    -fx-text-fill: -sunu-texte;
+}
+
+.fond, .espace > .scroll-pane, .page { -fx-background-color: -sunu-fond; }
+.sans-bordure, .sans-bordure > .viewport { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+
+/* ---------- Typographie ---------- */
+.titre        { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -sunu-texte; }
+.sous-titre   { -fx-font-size: 15px; -fx-text-fill: -sunu-texte-discret; }
+.discret      { -fx-font-size: 13px; -fx-text-fill: -sunu-texte-discret; }
+.libelle      { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -sunu-texte; }
+.valeur       { -fx-font-size: 15px; }
+.etape        { -fx-font-size: 13px; -fx-text-fill: -sunu-vert; -fx-font-weight: bold; }
+.icone        { -fx-icon-color: -sunu-vert; }
+
+/* ---------- Boutons ---------- */
+.bouton-primaire {
+    -fx-background-color: -sunu-vert; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;
+    -fx-background-radius: 8; -fx-padding: 11 20; -fx-cursor: hand;
+}
+.bouton-primaire:hover   { -fx-background-color: -sunu-vert-fonce; }
+.bouton-primaire:disabled { -fx-opacity: 0.55; }
+.bouton-secondaire {
+    -fx-background-color: white; -fx-border-color: -sunu-vert; -fx-border-radius: 8; -fx-background-radius: 8;
+    -fx-text-fill: -sunu-vert; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand;
+}
+.bouton-secondaire:hover { -fx-background-color: -sunu-vert-clair; }
+.bouton-lien {
+    -fx-background-color: transparent; -fx-text-fill: -sunu-vert; -fx-padding: 2 0; -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+.bouton-lien:hover { -fx-underline: true; }
+
+/* ---------- Champs ---------- */
+.text-field, .password-field, .combo-box, .date-picker { -fx-font-size: 15px; }
+.text-field, .password-field { -fx-padding: 9 12; }
+.text-field:invalide, .password-field:invalide, .combo-box:invalide, .date-picker:invalide {
+    -fx-border-color: -sunu-rouge; -fx-border-radius: 6;
+}
+.erreur-champ { -fx-text-fill: -sunu-rouge; -fx-font-size: 13px; }
+.indicatif {
+    -fx-background-color: -sunu-vert-clair; -fx-text-fill: -sunu-vert-fonce; -fx-font-weight: bold;
+    -fx-padding: 9 12; -fx-background-radius: 6;
+}
+.champ-code {
+    -fx-font-size: 30px; -fx-font-family: "Consolas", monospace; -fx-alignment: center;
+    -fx-padding: 12; -fx-max-width: 260;
+}
+.choix-segmente .toggle-button { -fx-font-size: 15px; -fx-padding: 9 12; }
+.choix-segmente .toggle-button:selected { -fx-background-color: -sunu-vert; -fx-text-fill: white; }
+.check-box { -fx-font-size: 13px; }
+
+.segment       { -fx-background-color: #E3E8E6; -fx-background-radius: 4; }
+.segment-vert  { -fx-background-color: -sunu-vert; }
+.segment-jaune { -fx-background-color: -sunu-jaune; }
+.segment-rouge { -fx-background-color: -sunu-rouge; }
+
+/* ---------- Bandeaux ---------- */
+.bandeau         { -fx-padding: 10 14; -fx-background-radius: 8; -fx-font-size: 14px; }
+.bandeau-erreur  { -fx-background-color: -sunu-rouge-clair; -fx-border-color: -sunu-rouge; -fx-border-radius: 8; }
+.bandeau-succes  { -fx-background-color: -sunu-vert-clair; -fx-border-color: -sunu-vert; -fx-border-radius: 8; }
+.bandeau-info    { -fx-background-color: -sunu-bleu-clair; -fx-border-color: #3B7DD8; -fx-border-radius: 8; }
+
+/* ---------- Écrans d'accès ---------- */
+.ecran-auth { -fx-background-color: white; }
+.panneau-marque {
+    -fx-background-color: linear-gradient(to bottom right, -sunu-vert-vif 0%, -sunu-vert 45%, -sunu-vert-profond 100%);
+}
+.contenu-marque { -fx-padding: 48 40 36 40; }
+.panneau-marque .label { -fx-text-fill: white; }
+.panneau-marque .icone { -fx-icon-color: -sunu-jaune; -fx-icon-size: 20px; }
+.cercle-deco { -fx-background-radius: 999; -fx-border-radius: 999; }
+.cercle-deco-grand {
+    -fx-min-width: 300; -fx-min-height: 300; -fx-max-width: 300; -fx-max-height: 300;
+    -fx-background-color: rgba(255,255,255,0.06); -fx-border-color: rgba(255,255,255,0.10); -fx-border-width: 1;
+}
+.cercle-deco-petit {
+    -fx-min-width: 220; -fx-min-height: 220; -fx-max-width: 220; -fx-max-height: 220;
+    -fx-background-color: rgba(242,183,5,0.10); -fx-border-color: rgba(242,183,5,0.22); -fx-border-width: 1;
+}
+.logo-pastille {
+    -fx-min-width: 52; -fx-min-height: 52; -fx-max-width: 52; -fx-max-height: 52;
+    -fx-background-color: white; -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 14, 0, 0, 4);
+}
+.logo-pastille-icone { -fx-icon-color: -sunu-vert; -fx-icon-size: 32px; }
+.logo-grand  { -fx-font-size: 36px; -fx-font-weight: bold; }
+.accroche    { -fx-font-size: 20px; }
+.trait-accroche { -fx-background-color: -sunu-jaune; -fx-background-radius: 2; }
+.point-marque {
+    -fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 12;
+    -fx-border-color: rgba(255,255,255,0.14); -fx-border-radius: 12; -fx-padding: 10 14;
+}
+.point-marque .label { -fx-font-size: 14px; }
+.puce-marque {
+    -fx-min-width: 36; -fx-min-height: 36; -fx-max-width: 36; -fx-max-height: 36;
+    -fx-background-color: rgba(255,255,255,0.14); -fx-background-radius: 10;
+}
+.pied-marque-boite { -fx-border-color: rgba(255,255,255,0.18) transparent transparent transparent; -fx-padding: 14 0 0 0; }
+.icone-pied { -fx-icon-color: rgba(255,255,255,0.8); -fx-icon-size: 16px; }
+.pied-marque { -fx-font-size: 12px; -fx-opacity: 0.85; }
+.formulaire-auth { -fx-padding: 8 0; }
+
+/* Côté formulaire : fond doux et carte encadrée */
+.fond-auth, .fond-auth > .viewport {
+    -fx-background-color: radial-gradient(center 85% 10%, radius 70%, -sunu-vert-brume 0%, #F4F7F6 60%, #EEF2F1 100%);
+}
+.carte-auth {
+    -fx-background-color: white; -fx-background-radius: 18;
+    -fx-border-color: #D9E3DF; -fx-border-radius: 18; -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(10,79,61,0.16), 34, 0.1, 0, 10);
+}
+.lisere-auth {
+    -fx-background-color: linear-gradient(to right, -sunu-vert, -sunu-vert-vif 60%, -sunu-jaune);
+    -fx-background-radius: 18 18 0 0;
+}
+.carte-auth-corps { -fx-padding: 30 38 32 38; }
+.badge-auth {
+    -fx-min-width: 54; -fx-min-height: 54; -fx-max-width: 54; -fx-max-height: 54;
+    -fx-background-color: -sunu-vert-clair; -fx-background-radius: 999;
+    -fx-border-color: #BFE3D5; -fx-border-radius: 999; -fx-border-width: 1;
+}
+.badge-auth-icone { -fx-icon-color: -sunu-vert; -fx-icon-size: 26px; }
+.titre-auth { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -sunu-texte; }
+.separateur-auth { -fx-background-color: #E6ECEA; }
+.champ-icone .text-field, .champ-icone .password-field {
+    -fx-padding: 11 12 11 42; -fx-background-radius: 10; -fx-border-radius: 10;
+}
+.icone-champ { -fx-icon-color: #8A9A95; -fx-icon-size: 19px; -fx-translate-x: 14; }
+.champ-icone:focus-within .icone-champ { -fx-icon-color: -sunu-vert; }
+.bouton-auth {
+    -fx-padding: 13 20; -fx-background-radius: 10; -fx-graphic-text-gap: 10;
+    -fx-effect: dropshadow(gaussian, rgba(15,123,95,0.30), 12, 0, 0, 4);
+}
+.note-auth {
+    -fx-background-color: #F4F7F6; -fx-background-radius: 10;
+    -fx-border-color: #E3EAE7; -fx-border-radius: 10; -fx-padding: 10 12;
+}
+.icone-note { -fx-icon-color: -sunu-vert; -fx-icon-size: 18px; }
+.pied-auth { -fx-font-size: 12px; -fx-text-fill: -sunu-texte-discret; }
+.icone-pied-auth { -fx-icon-color: -sunu-vert; -fx-icon-size: 14px; }
+
+/* ---------- Fenêtres de confirmation ---------- */
+.dialogue-sunu { -fx-background-color: white; -fx-padding: 0; }
+.contenu-dialogue { -fx-padding: 26 26 10 26; -fx-alignment: top-left; }
+.dialogue-sunu > .button-bar { -fx-padding: 12 26 22 26; }
+.dialogue-sunu > .button-bar > .container { -fx-padding: 0; }
+.badge-deconnexion {
+    -fx-min-width: 50; -fx-min-height: 50; -fx-max-width: 50; -fx-max-height: 50;
+    -fx-background-color: -sunu-rouge-clair; -fx-background-radius: 999;
+    -fx-border-color: #F5C6C2; -fx-border-radius: 999;
+}
+.badge-deconnexion-icone { -fx-icon-color: -sunu-rouge; -fx-icon-size: 24px; }
+.titre-dialogue { -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: -sunu-texte; }
+.texte-dialogue { -fx-font-size: 14px; -fx-text-fill: -sunu-texte-discret; }
+.bouton-danger {
+    -fx-background-color: -sunu-rouge; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;
+    -fx-background-radius: 8; -fx-padding: 10 20; -fx-cursor: hand;
+}
+.bouton-danger:hover { -fx-background-color: #A61F1F; }
+
+/* ---------- Espaces connectés ---------- */
+.barre-laterale {
+    -fx-background-color: white; -fx-border-color: transparent #E1E6E4 transparent transparent;
+    -fx-padding: 24 14;
+}
+.logo       { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert; -fx-padding: 0 8; }
+.role-espace { -fx-font-size: 12px; -fx-text-fill: -sunu-texte-discret; -fx-padding: 0 8 18 8; }
+.entree-menu, .bouton-menu {
+    -fx-background-color: transparent; -fx-font-size: 15px; -fx-padding: 10 12; -fx-graphic-text-gap: 12;
+    -fx-background-radius: 8; -fx-cursor: hand; -fx-text-fill: -sunu-texte;
+}
+.entree-menu:hover, .bouton-menu:hover { -fx-background-color: -sunu-fond; }
+.entree-menu:selected { -fx-background-color: -sunu-vert-clair; -fx-text-fill: -sunu-vert-fonce; -fx-font-weight: bold; }
+.nom-utilisateur { -fx-font-weight: bold; -fx-padding: 0 8; }
+.page { -fx-padding: 32 40; -fx-spacing: 20; }
+
+.carte {
+    -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20 22;
+    -fx-effect: dropshadow(gaussian, rgba(15, 60, 45, 0.08), 12, 0, 0, 2);
+}
+.titre-carte { -fx-font-size: 16px; -fx-font-weight: bold; }
+.numero-dossier {
+    -fx-font-size: 28px; -fx-font-weight: bold; -fx-font-family: "Consolas", monospace; -fx-text-fill: -sunu-vert-fonce;
+}
+
+.pastille { -fx-padding: 3 10; -fx-background-radius: 20; -fx-font-size: 12px; -fx-font-weight: bold; }
+.pastille-succes    { -fx-background-color: -sunu-vert-clair; -fx-text-fill: -sunu-vert-fonce; }
+.pastille-attention { -fx-background-color: -sunu-jaune-clair; -fx-text-fill: #7A5A00; }
+.pastille-danger    { -fx-background-color: -sunu-rouge-clair; -fx-text-fill: -sunu-rouge; }
+.pastille-info      { -fx-background-color: -sunu-bleu-clair; -fx-text-fill: #1F5AA6; }
+
+.pastille-neutre    { -fx-background-color: #ECEFEE; -fx-text-fill: #4A5652; }
+
+/* ---------- Listes ---------- */
+.ligne-liste { -fx-padding: 10 4; -fx-border-color: transparent transparent #EEF1F0 transparent; }
+.ligne-liste.inactive { -fx-opacity: 0.6; }
+.ligne-reserve { -fx-background-color: #F2F7FD; }
+.compteur { -fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+
+/* ---------- Agenda ---------- */
+.titre-periode { -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 0 0 0 10; }
+.choix-segmente .toggle-button { -fx-background-radius: 0; }
+.entete-jour { -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 4 2; }
+.entete-jour.aujourdhui { -fx-text-fill: -sunu-vert; }
+.colonne-jour { -fx-padding: 6; -fx-background-color: white; -fx-background-radius: 10; }
+.tuile { -fx-padding: 6 8; -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-width: 0 0 0 4; }
+.tuile.cliquable, .cellule-mois.cliquable { -fx-cursor: hand; }
+.tuile-heure { -fx-font-weight: bold; -fx-font-size: 13px; }
+.tuile-detail { -fx-font-size: 12px; }
+.tuile-libre   { -fx-background-color: -sunu-vert-clair; -fx-border-color: -sunu-vert; }
+.tuile-reserve { -fx-background-color: -sunu-bleu-clair; -fx-border-color: #3B7DD8; }
+.tuile-bloque  { -fx-background-color: #F0F2F1; -fx-border-color: #9AA5A1; }
+.tuile-bloque .tuile-detail, .tuile-bloque .tuile-heure { -fx-text-fill: #6B7773; }
+.tuile:hover { -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 6, 0, 0, 1); }
+.cellule-mois {
+    -fx-background-color: white; -fx-background-radius: 8; -fx-padding: 6 8; -fx-min-height: 62;
+}
+.nb-rdv { -fx-font-weight: bold; -fx-text-fill: #1F5AA6; -fx-font-size: 13px; }
+.cellule-mois.hors-mois { -fx-opacity: 0.45; }
+.cellule-mois.aujourdhui { -fx-border-color: -sunu-vert; -fx-border-radius: 8; -fx-border-width: 2; }
+.cellule-mois.avec-rdv { -fx-background-color: #F2F7FD; }
+.cellule-mois:hover { -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 6, 0, 0, 1); }
+.numero-jour { -fx-font-weight: bold; }
+
+/* ---------- Réservation patient ---------- */
+.champ-recherche { -fx-font-size: 16px; -fx-padding: 12 14; }
+.tuile-choix { -fx-cursor: hand; }
+.tuile-choix:hover { -fx-effect: dropshadow(gaussian, rgba(15, 123, 95, 0.35), 14, 0, 0, 2); }
+.valeur-forte { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+.bouton-jour, .bouton-heure {
+    -fx-background-color: white; -fx-border-color: #CFD8D5; -fx-border-radius: 8; -fx-background-radius: 8;
+    -fx-font-size: 14px; -fx-cursor: hand; -fx-text-alignment: center;
+}
+.bouton-jour  { -fx-padding: 8 14; -fx-min-width: 110; }
+.bouton-heure { -fx-padding: 10 18; -fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 90; }
+.bouton-jour:hover, .bouton-heure:hover { -fx-border-color: -sunu-vert; }
+.bouton-jour:selected, .bouton-heure:selected {
+    -fx-background-color: -sunu-vert; -fx-border-color: -sunu-vert; -fx-text-fill: white;
+}
+.recapitulatif { -fx-border-color: -sunu-vert; -fx-border-radius: 12; -fx-border-width: 0 0 0 5; }
+.consigne {
+    -fx-background-color: -sunu-jaune-clair; -fx-padding: 10 14; -fx-background-radius: 8; -fx-text-fill: #5C4600;
+}
+.carte-succes { -fx-border-color: -sunu-vert; -fx-border-radius: 12; -fx-border-width: 2; }
+.titre-succes { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+.carte-alerte { -fx-border-color: #E08A00; -fx-border-radius: 12; -fx-border-width: 0 0 0 5; -fx-background-color: #FFFBF2; }
+.bloc-date {
+    -fx-background-color: -sunu-vert-clair; -fx-background-radius: 10; -fx-padding: 10 14; -fx-min-width: 86;
+}
+.date-jour  { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+.date-mois  { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+.date-heure { -fx-font-size: 14px; -fx-font-weight: bold; }
+.lien-danger { -fx-text-fill: -sunu-rouge; }
+
+.ligne-notification { -fx-padding: 8 0; -fx-border-color: transparent transparent #EEF1F0 transparent; }
+.titre-notification { -fx-font-weight: bold; }
+.titre-notification.non-lue { -fx-text-fill: -sunu-vert-fonce; }
+
+/* =====================================================================
+   Pages « Aujourd'hui » et tableau de bord : bandeau de bienvenue,
+   indicateurs, planning du jour
+   ===================================================================== */
+.hero {
+    -fx-background-color: linear-gradient(to right, -sunu-vert-profond 0%, -sunu-vert 55%, -sunu-vert-vif 100%);
+    -fx-background-radius: 18; -fx-padding: 28 32;
+    -fx-effect: dropshadow(gaussian, rgba(10, 79, 61, 0.30), 22, 0, 0, 6);
+}
+.hero-surtitre { -fx-text-fill: #CDEEE2; -fx-font-size: 12px; -fx-font-weight: bold; }
+.hero-titre    { -fx-text-fill: white; -fx-font-size: 30px; -fx-font-weight: bold; }
+.hero-resume   { -fx-text-fill: #E9F7F2; -fx-font-size: 15px; }
+.hero-rond {
+    -fx-background-color: rgba(255, 255, 255, 0.14); -fx-background-radius: 60;
+    -fx-border-color: rgba(255, 255, 255, 0.35); -fx-border-radius: 60; -fx-border-width: 2;
+}
+.hero-icone { -fx-icon-color: #F2D27A; -fx-icon-size: 58px; }
+
+.kpi {
+    -fx-background-color: white; -fx-background-radius: 16; -fx-padding: 18 20;
+    -fx-effect: dropshadow(gaussian, rgba(15, 60, 45, 0.09), 14, 0, 0, 3);
+}
+.kpi:hover { -fx-effect: dropshadow(gaussian, rgba(15, 123, 95, 0.22), 18, 0, 0, 4); }
+.kpi-valeur  { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -sunu-texte; }
+.kpi-libelle { -fx-font-size: 13px; -fx-text-fill: -sunu-texte-discret; }
+.kpi-pastille { -fx-background-radius: 12; }
+.kpi-icone { -fx-icon-size: 24px; }
+.kpi-succes  { -fx-background-color: -sunu-vert-clair; }
+.kpi-succes  .kpi-icone { -fx-icon-color: -sunu-vert; }
+.kpi-info    { -fx-background-color: -sunu-bleu-clair; }
+.kpi-info    .kpi-icone { -fx-icon-color: #1F5AA6; }
+.kpi-attente { -fx-background-color: -sunu-jaune-clair; }
+.kpi-attente .kpi-icone { -fx-icon-color: #B07F00; }
+.kpi-danger  { -fx-background-color: -sunu-rouge-clair; }
+.kpi-danger  .kpi-icone { -fx-icon-color: -sunu-rouge; }
+.kpi-neutre  { -fx-background-color: #ECEFEE; }
+.kpi-neutre  .kpi-icone { -fx-icon-color: #4A5652; }
+
+.progression-libelle { -fx-font-size: 14px; -fx-font-weight: bold; }
+.progression-pct     { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert; }
+.progression-jour, .barre-delai { -fx-pref-height: 12; }
+.progression-jour > .track, .barre-delai > .track {
+    -fx-background-color: #E6ECEA; -fx-background-radius: 6; -fx-background-insets: 0;
+}
+.progression-jour > .bar {
+    -fx-background-color: linear-gradient(to right, -sunu-vert, -sunu-vert-vif); -fx-background-radius: 6; -fx-background-insets: 0;
+}
+.barre-delai > .bar {
+    -fx-background-color: linear-gradient(to right, #F2B705, #E08A00); -fx-background-radius: 6; -fx-background-insets: 0;
+}
+
+.entete-carte { -fx-padding: 0 0 6 0; }
+.ligne-planning {
+    -fx-padding: 12 14; -fx-background-radius: 12; -fx-background-color: #FAFCFB;
+    -fx-border-color: #EEF2F0; -fx-border-radius: 12;
+}
+.ligne-planning:hover { -fx-background-color: #F2F8F5; }
+.ligne-prochaine { -fx-background-color: #FFFBEB; -fx-border-color: #F2B705; -fx-border-width: 1.5; }
+.ligne-termine { -fx-opacity: 0.75; }
+.ligne-absent  { -fx-opacity: 0.6; }
+.bloc-heure {
+    -fx-background-color: -sunu-vert-clair; -fx-background-radius: 10; -fx-padding: 8 10;
+}
+.bloc-heure-texte { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+.avatar {
+    -fx-background-color: linear-gradient(to bottom right, -sunu-vert, -sunu-vert-vif); -fx-background-radius: 21;
+}
+.avatar-texte { -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; }
+.nom-patient { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -sunu-texte; }
+.bouton-compact { -fx-font-size: 13px; -fx-padding: 8 14; }
+
+/* ---------- Administration › Médecins ---------- */
+.icone-blanche { -fx-icon-color: white; }
+.carte-formulaire { -fx-border-color: -sunu-vert; -fx-border-radius: 12; -fx-border-width: 0 0 0 5; }
+.carte-medecin:hover { -fx-effect: dropshadow(gaussian, rgba(15, 123, 95, 0.22), 18, 0, 0, 4); }
+.specialite-medecin { -fx-text-fill: -sunu-vert; -fx-font-weight: bold; -fx-font-size: 13px; }
+
+/* =====================================================================
+   Thème « immersif » commun aux trois espaces (accueil, médecin, administration)
+   Ces règles viennent en dernier : elles affinent celles du haut du fichier.
+   ===================================================================== */
+
+/* ---------- Couleurs de base d'AtlantaFX (champs, listes, tableaux) ---------- */
+.root {
+    -color-border-default: #D3DDD9;
+    -color-border-muted: #E3EAE7;
+    -color-bg-subtle: #F4F7F6;
+}
+
+/* ---------- Barre latérale en dégradé vert ---------- */
+.barre-laterale {
+    -fx-background-color: linear-gradient(to bottom, -sunu-menu-haut 0%, -sunu-menu-milieu 55%, -sunu-menu-bas 100%);
+    -fx-border-color: transparent; -fx-padding: 22 14 18 14;
+    -fx-effect: dropshadow(gaussian, rgba(8, 71, 58, 0.35), 18, 0, 3, 0);
+}
+.entete-barre { -fx-padding: 0 6 18 6; }
+.logo-barre {
+    -fx-min-width: 44; -fx-min-height: 44; -fx-max-width: 44; -fx-max-height: 44;
+    -fx-background-color: white; -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 3);
+}
+.logo-barre-icone { -fx-icon-color: -sunu-vert; -fx-icon-size: 28px; }
+.barre-laterale .logo { -fx-text-fill: white; -fx-font-size: 21px; -fx-padding: 0; }
+.barre-laterale .role-espace { -fx-text-fill: #F2D27A; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 0; }
+.titre-menu {
+    -fx-text-fill: rgba(255, 255, 255, 0.45); -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 12 6 12;
+}
+.barre-laterale .entree-menu, .barre-laterale .bouton-menu {
+    -fx-text-fill: rgba(255, 255, 255, 0.86); -fx-font-size: 14.5px; -fx-padding: 11 14;
+    -fx-background-radius: 12; -fx-graphic-text-gap: 14;
+}
+.barre-laterale .icone { -fx-icon-color: -sunu-menu-icone; }
+.barre-laterale .entree-menu:hover, .barre-laterale .bouton-menu:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.09); -fx-text-fill: white;
+}
+.barre-laterale .entree-menu:selected {
+    -fx-background-color: white; -fx-text-fill: -sunu-vert-fonce; -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 12, 0, 0, 3);
+}
+.barre-laterale .entree-menu:selected .icone { -fx-icon-color: -sunu-vert; }
+.carte-utilisateur {
+    -fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 14;
+    -fx-border-color: rgba(255, 255, 255, 0.12); -fx-border-radius: 14; -fx-padding: 10 12;
+}
+.carte-utilisateur .avatar {
+    -fx-background-color: linear-gradient(to bottom right, #F2D27A, #F2B705);
+}
+.carte-utilisateur .avatar-texte { -fx-text-fill: -sunu-menu-bas; }
+.barre-laterale .nom-utilisateur { -fx-text-fill: white; -fx-font-size: 13.5px; -fx-padding: 0; }
+.etat-utilisateur { -fx-text-fill: -sunu-menu-icone; -fx-font-size: 11.5px; }
+.barre-laterale .bouton-menu { -fx-font-size: 14px; }
+
+/* ---------- Fond des pages ---------- */
+.espace > .scroll-pane, .espace > .scroll-pane > .viewport {
+    -fx-background-color: linear-gradient(to bottom, -sunu-vert-brume 0%, #F3F6F5 320px, #F3F6F5 100%);
+}
+.page { -fx-background-color: transparent; -fx-padding: 28 36 40 36; -fx-spacing: 20; }
+
+/* ---------- En-tête de page : même charte que le bandeau du tableau de bord ---------- */
+.en-tete-page {
+    -fx-background-color: linear-gradient(to right, -sunu-vert-profond 0%, -sunu-vert 55%, -sunu-vert-vif 100%);
+    -fx-background-radius: 18; -fx-padding: 22 28;
+    -fx-effect: dropshadow(gaussian, rgba(10, 79, 61, 0.30), 22, 0, 0, 6);
+}
+.en-tete-pastille {
+    -fx-min-width: 64; -fx-min-height: 64; -fx-max-width: 64; -fx-max-height: 64;
+    -fx-background-color: rgba(255, 255, 255, 0.14); -fx-background-radius: 32;
+    -fx-border-color: rgba(255, 255, 255, 0.35); -fx-border-radius: 32; -fx-border-width: 2;
+}
+.en-tete-icone { -fx-icon-color: #F2D27A; -fx-icon-size: 30px; }
+.en-tete-surtitre { -fx-text-fill: #CDEEE2; -fx-font-size: 12px; -fx-font-weight: bold; }
+.en-tete-titre { -fx-text-fill: white; -fx-font-size: 27px; -fx-font-weight: bold; }
+.en-tete-description { -fx-text-fill: #E9F7F2; -fx-font-size: 14px; }
+.en-tete-filigrane { -fx-icon-color: rgba(255, 255, 255, 0.12); -fx-icon-size: 84px; }
+.en-tete-page .bouton-primaire {
+    -fx-background-color: white; -fx-text-fill: -sunu-vert-fonce;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.20), 12, 0, 0, 3);
+}
+.en-tete-page .bouton-primaire:hover { -fx-background-color: #FFF6D6; }
+.en-tete-page .bouton-primaire .icone-blanche { -fx-icon-color: -sunu-vert; }
+.en-tete-fiche .numero-dossier { -fx-text-fill: white; -fx-font-size: 26px; }
+.bloc-dossier {
+    -fx-background-color: rgba(255, 255, 255, 0.12); -fx-background-radius: 14;
+    -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 14; -fx-padding: 12 16;
+}
+
+/* Bandeau du patient (dossier médical, consultation) */
+.bandeau-patient {
+    -fx-background-color: linear-gradient(to right, white 0%, white 60%, -sunu-vert-brume 100%);
+    -fx-border-color: #DCE8E3 #DCE8E3 #DCE8E3 -sunu-vert; -fx-border-width: 1 1 1 6;
+}
+.bandeau-patient > .titre { -fx-font-size: 24px; -fx-text-fill: -sunu-vert-fonce; }
+
+/* ---------- Cartes ---------- */
+.carte {
+    -fx-background-color: white; -fx-background-radius: 16; -fx-padding: 22 24;
+    -fx-border-color: #E3EBE8; -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 60, 45, 0.07), 16, 0, 0, 3);
+}
+.titre-carte { -fx-font-size: 16.5px; -fx-font-weight: bold; -fx-text-fill: -sunu-texte; }
+.carte-formulaire, .recapitulatif { -fx-border-color: #E3EBE8 #E3EBE8 #E3EBE8 -sunu-vert; -fx-border-width: 1 1 1 5; }
+.carte-alerte { -fx-border-color: #F3D9A8 #F3D9A8 #F3D9A8 #E08A00; -fx-border-width: 1 1 1 5; }
+.carte-succes { -fx-border-color: -sunu-vert; -fx-border-width: 2; }
+.tuile-choix:hover { -fx-border-color: -sunu-vert; }
+
+/* ---------- Champs de saisie ---------- */
+.text-field, .password-field, .text-area, .combo-box, .date-picker, .spinner {
+    -fx-background-radius: 10; -fx-border-radius: 10;
+}
+.text-field, .password-field { -fx-padding: 10 13; }
+.text-field:focused, .password-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-effect: dropshadow(gaussian, rgba(15, 123, 95, 0.22), 8, 0.3, 0, 0);
+}
+.champ-recherche {
+    -fx-font-size: 15.5px; -fx-padding: 13 16; -fx-background-radius: 14; -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 60, 45, 0.06), 10, 0, 0, 2);
+}
+.libelle { -fx-text-fill: #33413D; }
+
+/* ---------- Boutons ---------- */
+.bouton-primaire {
+    -fx-background-color: linear-gradient(to bottom, -sunu-vert-vif, -sunu-vert); -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(15, 123, 95, 0.28), 10, 0, 0, 3);
+}
+.bouton-primaire:hover { -fx-background-color: linear-gradient(to bottom, -sunu-vert, -sunu-vert-fonce); }
+.bouton-secondaire { -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-width: 1.5; }
+.bouton-danger { -fx-background-radius: 10; }
+.bouton-jour, .bouton-heure { -fx-background-radius: 10; -fx-border-radius: 10; }
+.bouton-jour:selected, .bouton-heure:selected {
+    -fx-effect: dropshadow(gaussian, rgba(15, 123, 95, 0.30), 10, 0, 0, 3);
+}
+.choix-segmente { -fx-background-color: #E7EEEB; -fx-background-radius: 12; -fx-padding: 4; }
+.choix-segmente .toggle-button {
+    -fx-background-color: transparent; -fx-background-radius: 9; -fx-padding: 7 16; -fx-font-weight: bold;
+    -fx-text-fill: #4A5652; -fx-cursor: hand;
+}
+.choix-segmente .toggle-button:selected {
+    -fx-background-color: white; -fx-text-fill: -sunu-vert-fonce;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 6, 0, 0, 1);
+}
+
+/* ---------- Messages ---------- */
+.bandeau-erreur, .bandeau-succes, .bandeau-info { -fx-background-radius: 12; -fx-border-radius: 12; }
+.consigne { -fx-background-radius: 12; -fx-border-color: #F3DE9A; -fx-border-radius: 12; }
+
+/* ---------- Listes et lignes ---------- */
+.ligne-liste { -fx-padding: 12 10; -fx-background-radius: 10; }
+.ligne-liste:hover { -fx-background-color: #F4F9F7; }
+.pastille { -fx-padding: 4 11; }
+
+/* ---------- Tableaux (journal d'audit) ---------- */
+.table-view {
+    -fx-background-color: white; -fx-background-radius: 14; -fx-border-color: #E3EBE8; -fx-border-radius: 14;
+    -fx-padding: 4; -fx-effect: dropshadow(gaussian, rgba(15, 60, 45, 0.07), 16, 0, 0, 3);
+}
+.table-view .column-header-background { -fx-background-color: #F2F7F5; -fx-background-radius: 10 10 0 0; }
+.table-view .column-header, .table-view .filler { -fx-background-color: transparent; -fx-border-color: transparent; }
+.table-view .column-header .label { -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; -fx-padding: 8 6; }
+.table-row-cell { -fx-cell-size: 40; }
+.table-row-cell:hover { -fx-background-color: #F4F9F7; }
+.table-row-cell:selected { -fx-background-color: -sunu-vert-clair; }
+.table-row-cell:selected .table-cell { -fx-text-fill: -sunu-vert-fonce; }
+
+/* ---------- Agenda ---------- */
+.colonne-jour {
+    -fx-background-radius: 14; -fx-border-color: #E3EBE8; -fx-border-radius: 14; -fx-padding: 8;
+    -fx-effect: dropshadow(gaussian, rgba(15, 60, 45, 0.05), 10, 0, 0, 2);
+}
+.tuile { -fx-background-radius: 8; -fx-border-radius: 8; }
+.cellule-mois { -fx-background-radius: 12; -fx-border-color: #E3EBE8; -fx-border-radius: 12; }
+.cellule-mois.aujourdhui { -fx-border-color: -sunu-vert; -fx-border-width: 2; }
+
+/* ---------- Barres de défilement fines ---------- */
+.scroll-bar:vertical, .scroll-bar:horizontal { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: #C7D3CF; -fx-background-radius: 6; }
+.scroll-bar .thumb:hover { -fx-background-color: #A9BAB4; }
+
+/* =====================================================================
+   Couleur propre à chaque espace : palette « Profondeur »
+   Accueil : vert jade · Médecin : vert sauge · Administration : vert forêt
+   ===================================================================== */
+.espace-accueil {
+    -sunu-vert: #1E7F4F;
+    -sunu-vert-fonce: #165D3A;
+    -sunu-vert-profond: #135133;
+    -sunu-vert-vif: #24A867;
+    -sunu-vert-clair: #E8F2ED;
+    -sunu-vert-brume: #E6EFEB;
+    -sunu-menu-haut: #1C774A;
+    -sunu-menu-milieu: #17613C;
+    -sunu-menu-bas: #114A2E;
+    -sunu-menu-icone: #97D6B7;
+}
+.espace-medecin {
+    -sunu-vert: #3C7A4A;
+    -sunu-vert-fonce: #2C5936;
+    -sunu-vert-profond: #264E2F;
+    -sunu-vert-vif: #4CA15F;
+    -sunu-vert-clair: #ECF2ED;
+    -sunu-vert-brume: #E8EFEB;
+    -sunu-menu-haut: #387346;
+    -sunu-menu-milieu: #2E5D38;
+    -sunu-menu-bas: #23472B;
+    -sunu-menu-icone: #A5C8AC;
+}
+.espace-admin {
+    -sunu-vert: #14452F;
+    -sunu-vert-fonce: #0F3222;
+    -sunu-vert-profond: #0D2C1E;
+    -sunu-vert-vif: #185B3D;
+    -sunu-vert-clair: #E8ECEA;
+    -sunu-vert-brume: #E6EBE9;
+    -sunu-menu-haut: #13412C;
+    -sunu-menu-milieu: #0F3424;
+    -sunu-menu-bas: #0C281B;
+    -sunu-menu-icone: #9AD2B9;
+}

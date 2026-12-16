@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Administration › Médecins : bouton de création en haut à droite, formulaire repliable, médecins en cartes. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.MedecinsController" spacing="16">
+
+    <!-- Titre et résumé : affichés dans l'en-tête vert de la page, avec le bouton à droite -->
+    <Label text="Médecins" styleClass="titre"/>
+    <Label fx:id="resume" styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+    <HBox styleClass="actions-en-tete" alignment="CENTER_RIGHT">
+        <Button fx:id="ouvrir" text="Créer le compte médecin" styleClass="bouton-primaire" minWidth="-Infinity"
+                onAction="#ouvrirFormulaire">
+            <graphic><FontIcon iconLiteral="mdal-add" iconSize="20" styleClass="icone-blanche"/></graphic>
+        </Button>
+    </HBox>
+    <Bandeau fx:id="bandeau"/>
+
+    <VBox fx:id="formulaire" spacing="10" styleClass="carte, carte-formulaire" visible="false" managed="false">
+        <HBox alignment="CENTER_LEFT">
+            <Label fx:id="titreFormulaire" text="Nouveau médecin" styleClass="titre-carte"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Fermer" styleClass="bouton-lien" onAction="#fermerFormulaire"/>
+        </HBox>
+        <Label fx:id="aideFormulaire" text="Donnez au médecin un mot de passe provisoire : à sa première connexion, il le remplacera par son propre mot de passe, que l'administration ne connaîtra jamais."
+               styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+        <GridPane hgap="16" vgap="10">
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Titre" styleClass="libelle"/>
+                <ComboBox fx:id="titre" prefWidth="220" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Prénom" styleClass="libelle"/>
+                <TextField fx:id="prenom" prefWidth="220" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="Nom" styleClass="libelle"/>
+                <TextField fx:id="nom" prefWidth="220" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label text="Email" styleClass="libelle"/>
+                <TextField fx:id="email" prefWidth="220" maxWidth="Infinity" promptText="adresse professionnelle"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label text="Téléphone" styleClass="libelle"/>
+                <TextField fx:id="tel" prefWidth="220" maxWidth="Infinity" promptText="77 123 45 67"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                <Label text="N° Ordre des médecins" styleClass="libelle"/>
+                <TextField fx:id="ordre" prefWidth="220" maxWidth="Infinity" promptText="facultatif"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <Label text="Spécialité" styleClass="libelle"/>
+                <ComboBox fx:id="specialite" prefWidth="220" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Label text="Service" styleClass="libelle"/>
+                <ComboBox fx:id="service" prefWidth="220" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                <Label text="Durée de consultation (min)" styleClass="libelle"/>
+                <ComboBox fx:id="duree" prefWidth="220" maxWidth="Infinity"/>
+            </VBox>
+            <VBox fx:id="blocMotDePasse" spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <Label fx:id="libelleMotDePasse" text="Mot de passe provisoire" styleClass="libelle"/>
+                <PasswordField fx:id="motDePasse" prefWidth="220" maxWidth="Infinity" promptText="au moins 10 caractères"/>
+            </VBox>
+        </GridPane>
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button text="Annuler" styleClass="bouton-secondaire" onAction="#fermerFormulaire"/>
+            <Button fx:id="creer" text="Créer le compte" styleClass="bouton-primaire" minWidth="-Infinity" onAction="#creer"/>
+        </HBox>
+    </VBox>
+
+    <!-- Une carte par médecin, remplie par le contrôleur -->
+    <FlowPane fx:id="liste" hgap="16" vgap="16"/>
+</VBox>

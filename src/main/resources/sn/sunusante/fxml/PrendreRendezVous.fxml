@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import sn.sunusante.controller.Bandeau?>
+<?import sn.sunusante.controller.Jauge?>
+
+<!--
+    Accueil › Prise de rendez-vous (ou déplacement) en 4 étapes : spécialité → médecin → jour et heure → confirmation.
+    Une seule étape est visible à la fois ; le contrôleur remplit les listes (spécialités, médecins, jours, heures).
+-->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.PrendreRendezVousController" spacing="16">
+
+    <Button text="← Retour à la fiche du patient" styleClass="bouton-lien" onAction="#retourFiche"/>
+    <Label fx:id="titre" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <Label fx:id="patient" styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+    <Label fx:id="etape" styleClass="etape"/>
+    <Jauge fx:id="jauge" nombre="4"/>
+    <Bandeau fx:id="bandeau"/>
+
+    <VBox spacing="16">
+        <!-- 1. Spécialité -->
+        <VBox fx:id="etapeSpecialite" spacing="16" visible="false" managed="false">
+            <Label text="Quel spécialiste ?" styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+            <TextField fx:id="rechercheSpecialite" styleClass="champ-recherche"
+                       promptText="Spécialité ou symptôme : cœur, diabète, yeux, grossesse, enfant…"/>
+            <FlowPane fx:id="tuiles" hgap="14" vgap="14"/>
+            <Label text="Le patient ne sait pas quel spécialiste consulter ? Tapez ce qu'il ressent avec ses mots (« cœur », « diabète », « enfant »…), ou regardez sa lettre d'orientation."
+                   styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+        </VBox>
+
+        <!-- 2. Médecin -->
+        <VBox fx:id="etapeMedecin" spacing="16" visible="false" managed="false">
+            <Button text="← Changer de spécialité" styleClass="bouton-lien" onAction="#etapeSpecialite"/>
+            <Label fx:id="titreMedecins" styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+            <VBox fx:id="listeMedecins" spacing="12"/>
+        </VBox>
+
+        <!-- 3. Jour et heure -->
+        <VBox fx:id="etapeCreneau" spacing="16" visible="false" managed="false">
+            <Button fx:id="retourCreneau" styleClass="bouton-lien" onAction="#retourDepuisCreneau"/>
+            <Label fx:id="titreJours" styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+            <FlowPane fx:id="jours" hgap="10" vgap="10"/>
+            <Label fx:id="titreHeures" styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+            <FlowPane fx:id="heures" hgap="10" vgap="10"/>
+            <Button fx:id="continuer" text="Continuer" styleClass="bouton-primaire" maxWidth="260" minWidth="-Infinity"
+                    disable="true" onAction="#etapeConfirmation"/>
+        </VBox>
+
+        <!-- 4. Confirmation -->
+        <VBox fx:id="etapeConfirmation" spacing="16" visible="false" managed="false">
+            <Button text="← Choisir une autre heure" styleClass="bouton-lien" onAction="#etapeCreneau"/>
+            <Label text="Vérifiez le rendez-vous avec le patient" styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+            <VBox spacing="10" styleClass="carte, recapitulatif">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="mdal-event" iconSize="20" styleClass="icone"/>
+                    <Label fx:id="recapQuand" styleClass="valeur" wrapText="true"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="mdmz-person" iconSize="20" styleClass="icone"/>
+                    <Label fx:id="recapMedecin" styleClass="valeur" wrapText="true"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="mdal-local_hospital" iconSize="20" styleClass="icone"/>
+                    <Label fx:id="recapLieu" styleClass="valeur" wrapText="true"/>
+                </HBox>
+            </VBox>
+            <!-- Nouveau rendez-vous : motif ; déplacement : rappel du créneau libéré -->
+            <VBox fx:id="blocMotif" spacing="6">
+                <Label text="Motif de la consultation, dit par le patient (visible uniquement par le médecin)"/>
+                <TextField fx:id="motif" promptText="Facultatif. Ex. : contrôle de tension, douleurs depuis 2 semaines…"/>
+            </VBox>
+            <Label fx:id="liberation" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+            <Label fx:id="consigne" styleClass="consigne" wrapText="true" minHeight="-Infinity"/>
+            <Button fx:id="confirmer" styleClass="bouton-primaire" maxWidth="320" minWidth="-Infinity"
+                    onAction="#confirmer"/>
+        </VBox>
+
+        <!-- Terminé -->
+        <VBox fx:id="etapeSucces" spacing="16" visible="false" managed="false">
+            <VBox spacing="10" styleClass="carte, carte-succes">
+                <HBox spacing="12">
+                    <FontIcon iconLiteral="mdal-check_circle" iconSize="36" styleClass="icone"/>
+                    <Label fx:id="succesTitre" styleClass="titre-succes"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="mdal-event" iconSize="20" styleClass="icone"/>
+                    <Label fx:id="succesQuand" styleClass="valeur" wrapText="true"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="mdmz-person" iconSize="20" styleClass="icone"/>
+                    <Label fx:id="succesMedecin" styleClass="valeur" wrapText="true"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <FontIcon iconLiteral="mdal-local_hospital" iconSize="20" styleClass="icone"/>
+                    <Label fx:id="succesLieu" styleClass="valeur" wrapText="true"/>
+                </HBox>
+                <Label text="Référence à donner au patient (à noter sur son carnet) :" styleClass="discret"
+                       wrapText="true" minHeight="-Infinity"/>
+                <Label fx:id="succesReference" styleClass="numero-dossier"/>
+                <Label fx:id="succesConsigne" wrapText="true" minHeight="-Infinity"/>
+                <Label fx:id="succesPrevenu" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+            </VBox>
+            <Button fx:id="retourSucces" text="Retour à la fiche du patient" styleClass="bouton-primaire"
+                    maxWidth="300" minWidth="-Infinity" onAction="#retourFiche"/>
+        </VBox>
+    </VBox>
+</VBox>

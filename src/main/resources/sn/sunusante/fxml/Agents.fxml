@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import sn.sunusante.controller.Bandeau?>
+<?import sn.sunusante.controller.Champ?>
+
+<!-- Administration › Agents : même présentation que la page Médecins (bouton en haut à droite, formulaire repliable, cartes). -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.AgentsController" spacing="16">
+
+    <Label text="Agents d'accueil" styleClass="titre"/>
+    <Label fx:id="resume" styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+    <HBox styleClass="actions-en-tete" alignment="CENTER_RIGHT">
+        <Button fx:id="ouvrir" text="Créer le compte agent" styleClass="bouton-primaire" minWidth="-Infinity"
+                onAction="#ouvrirFormulaire">
+            <graphic><FontIcon iconLiteral="mdal-add" iconSize="20" styleClass="icone-blanche"/></graphic>
+        </Button>
+    </HBox>
+    <Bandeau fx:id="bandeau"/>
+
+    <VBox fx:id="formulaire" spacing="10" styleClass="carte, carte-formulaire" visible="false" managed="false">
+        <HBox alignment="CENTER_LEFT">
+            <Label fx:id="titreFormulaire" text="Nouvel agent d'accueil" styleClass="titre-carte"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Fermer" styleClass="bouton-lien" onAction="#fermerFormulaire"/>
+        </HBox>
+        <Label fx:id="aideFormulaire" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+        <GridPane hgap="16" vgap="10">
+            <Champ fx:id="champPrenom" libelle="Prénom" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <TextField fx:id="prenom" prefWidth="300"/>
+            </Champ>
+            <Champ fx:id="champNom" libelle="Nom" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <TextField fx:id="nom" prefWidth="300"/>
+            </Champ>
+            <Champ fx:id="champEmail" libelle="Adresse email professionnelle" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <TextField fx:id="email" prefWidth="300"/>
+            </Champ>
+            <Champ fx:id="champTelephone" libelle="Téléphone" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <TextField fx:id="telephone" prefWidth="300" promptText="77 123 45 67 (facultatif)"/>
+            </Champ>
+            <Champ fx:id="champMotDePasse" libelle="Mot de passe provisoire" GridPane.columnIndex="0" GridPane.rowIndex="2"
+                   aide="Au moins 10 caractères.">
+                <PasswordField fx:id="motDePasse" prefWidth="300"/>
+            </Champ>
+        </GridPane>
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button text="Annuler" styleClass="bouton-secondaire" onAction="#fermerFormulaire"/>
+            <Button fx:id="creer" text="Créer le compte" styleClass="bouton-primaire" minWidth="-Infinity" onAction="#creerAgent"/>
+        </HBox>
+    </VBox>
+
+    <!-- Une carte par agent d'accueil, remplie par le contrôleur -->
+    <FlowPane fx:id="liste" hgap="16" vgap="16"/>
+</VBox>

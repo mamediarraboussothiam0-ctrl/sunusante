@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Accueil › Appels à passer : patients qui ont choisi d'être prévenus par téléphone. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.AppelsAPasserController" spacing="16">
+
+    <Label text="Appels à passer" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <!-- Texte complété par le contrôleur (nombre d'essais maximum) -->
+    <Label fx:id="explication" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <Bandeau fx:id="bandeau"/>
+    <!-- Une carte par appel, remplie par le contrôleur -->
+    <VBox fx:id="liste" spacing="12">
+        <ProgressIndicator/>
+    </VBox>
+</VBox>

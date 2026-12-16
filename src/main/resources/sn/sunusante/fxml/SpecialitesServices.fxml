@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Administration › Spécialités et services (lieux de consultation). -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.SpecialitesServicesController" spacing="16">
+
+    <Label text="Spécialités et services" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <Label text="Les spécialités proposées aux patients et les services de l'hôpital où consultent les médecins."
+           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <Bandeau fx:id="bandeau"/>
+
+    <VBox spacing="10" styleClass="carte">
+        <Label text="Spécialités" styleClass="titre-carte"/>
+        <!-- Une ligne par spécialité (active, sensible), remplie par le contrôleur -->
+        <VBox fx:id="specialites" spacing="6"/>
+        <GridPane hgap="16" vgap="10">
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Libellé" styleClass="libelle"/>
+                <TextField fx:id="libelle" prefWidth="220" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Description" styleClass="libelle"/>
+                <TextField fx:id="description" prefWidth="220" maxWidth="Infinity" promptText="En mots simples pour le patient"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="Mots-clés (recherche)" styleClass="libelle"/>
+                <TextField fx:id="motsCles" prefWidth="220" maxWidth="Infinity"
+                           promptText="Symptômes courants, séparés par des espaces"/>
+            </VBox>
+        </GridPane>
+        <CheckBox fx:id="sensible" text="Spécialité sensible"/>
+        <Button fx:id="creerSpecialite" text="Ajouter la spécialité" styleClass="bouton-secondaire" maxWidth="260"
+                minWidth="-Infinity" onAction="#creerSpecialite"/>
+    </VBox>
+
+    <VBox spacing="10" styleClass="carte">
+        <Label text="Services (lieux de consultation)" styleClass="titre-carte"/>
+        <!-- Une ligne par service, remplie par le contrôleur -->
+        <VBox fx:id="services" spacing="6"/>
+        <GridPane hgap="16" vgap="10">
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Établissement" styleClass="libelle"/>
+                <ComboBox fx:id="etablissement" prefWidth="220" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Nom du service" styleClass="libelle"/>
+                <TextField fx:id="nomService" prefWidth="220" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <Label text="Localisation" styleClass="libelle"/>
+                <TextField fx:id="localisation" prefWidth="220" maxWidth="Infinity"
+                           promptText="Bâtiment, étage, porte (affiché au patient)"/>
+            </VBox>
+        </GridPane>
+        <Button fx:id="creerService" text="Ajouter le service" styleClass="bouton-secondaire" maxWidth="260"
+                minWidth="-Infinity" onAction="#creerService"/>
+    </VBox>
+</VBox>

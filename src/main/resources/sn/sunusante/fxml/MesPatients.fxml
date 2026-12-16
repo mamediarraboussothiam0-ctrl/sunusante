@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Médecin › Mes patients : patients venus en consultation, ou attendus dans les 48 heures. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.MesPatientsController" spacing="16">
+
+    <Label text="Mes patients" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <Label text="Patients venus en consultation chez vous, ou attendus dans les 48 heures."
+           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <TextField fx:id="recherche" styleClass="champ-recherche" promptText="Nom ou numéro de dossier"/>
+    <Bandeau fx:id="messages"/>
+    <!-- Une carte par patient, remplie par le contrôleur -->
+    <VBox fx:id="liste" spacing="8"/>
+</VBox>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Médecin › Agenda : vue semaine ou mois ; un clic sur un créneau futur permet de le bloquer ou de le rouvrir. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.AgendaController" spacing="16">
+    <fx:define>
+        <ToggleGroup fx:id="vue"/>
+    </fx:define>
+
+    <Label text="Agenda" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <Label text="Vos créneaux de la semaine ou du mois : libres, réservés ou bloqués."
+           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="◀" styleClass="bouton-secondaire" maxWidth="-Infinity" minWidth="-Infinity" onAction="#precedent"/>
+        <Button text="Aujourd'hui" styleClass="bouton-secondaire" maxWidth="-Infinity" minWidth="-Infinity"
+                onAction="#aujourdhui"/>
+        <Button text="▶" styleClass="bouton-secondaire" maxWidth="-Infinity" minWidth="-Infinity" onAction="#suivant"/>
+        <Label fx:id="titrePeriode" styleClass="titre-periode"/>
+        <Region HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS"/>
+        <HBox spacing="0" styleClass="choix-segmente">
+            <ToggleButton fx:id="semaine" text="Semaine" toggleGroup="$vue" selected="true"/>
+            <ToggleButton fx:id="mois" text="Mois" toggleGroup="$vue"/>
+        </HBox>
+    </HBox>
+    <!-- Légende -->
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label text="Libre" styleClass="pastille, pastille-succes" minWidth="-Infinity"/>
+        <Label text="Réservé" styleClass="pastille, pastille-info" minWidth="-Infinity"/>
+        <Label text="Bloqué" styleClass="pastille, pastille-neutre" minWidth="-Infinity"/>
+        <Label text="Cliquez sur un créneau pour le bloquer ou le rouvrir." styleClass="discret" wrapText="true"
+               minHeight="-Infinity"/>
+    </HBox>
+    <Bandeau fx:id="bandeau"/>
+    <!-- Grille de la semaine ou du mois, construite par le contrôleur -->
+    <VBox fx:id="zone"/>
+</VBox>

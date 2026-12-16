@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Bandeau patient (dossier et consultation) : ce qu'il faut voir en un coup d'œil avant d'examiner. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.DossierBandeauController" spacing="8"
+      styleClass="carte, bandeau-patient">
+    <Label fx:id="nom" styleClass="titre"/>
+    <Label fx:id="infos" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <!-- Identité vérifiée, ou bouton pour valider le dossier -->
+    <HBox fx:id="identite" spacing="10" alignment="CENTER_LEFT"/>
+    <FlowPane fx:id="allergies" hgap="8" vgap="6"/>
+</VBox>

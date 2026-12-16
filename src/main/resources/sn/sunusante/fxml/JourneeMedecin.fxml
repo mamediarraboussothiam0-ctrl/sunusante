@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Médecin › Aujourd'hui : bandeau de bienvenue, indicateurs de la journée et patients du jour. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:id="page" fx:controller="sn.sunusante.controller.JourneeMedecinController" spacing="20">
+
+    <Bandeau fx:id="bandeau"/>
+    <!-- Remplacé par le bandeau, les indicateurs et la liste des patients du jour une fois chargés -->
+    <ProgressIndicator fx:id="chargement"/>
+</VBox>

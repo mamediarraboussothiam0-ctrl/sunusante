@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import sn.sunusante.controller.Bandeau?>
+<?import sn.sunusante.controller.Champ?>
+
+<!-- Première connexion : le mot de passe provisoire donné par l'administrateur est remplacé par celui du titulaire. -->
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.PremierAccesController" styleClass="ecran-auth">
+
+    <fx:include source="PanneauMarque.fxml"/>
+
+    <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="sans-bordure, fond-auth" HBox.hgrow="ALWAYS">
+        <StackPane alignment="CENTER" styleClass="fond-auth">
+            <padding><Insets top="32" right="32" bottom="32" left="32"/></padding>
+
+            <VBox spacing="14" alignment="TOP_CENTER" maxWidth="460">
+                <VBox styleClass="carte-auth" fillWidth="true">
+                    <Region styleClass="lisere-auth" minHeight="6" prefHeight="6"/>
+
+                    <VBox spacing="14" styleClass="carte-auth-corps">
+                        <Button text="Retour à la connexion" styleClass="bouton-lien" onAction="#retour">
+                            <graphic><FontIcon iconLiteral="mdal-arrow_back" styleClass="icone"/></graphic>
+                        </Button>
+                        <HBox spacing="14" alignment="CENTER_LEFT">
+                            <StackPane styleClass="badge-auth">
+                                <FontIcon iconLiteral="mdal-lock" styleClass="badge-auth-icone"/>
+                            </StackPane>
+                            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                <Label text="Première connexion" styleClass="titre-auth" wrapText="true" minHeight="-Infinity"/>
+                                <Label fx:id="adresse" styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+                            </VBox>
+                        </HBox>
+                        <Region styleClass="separateur-auth" minHeight="1" prefHeight="1"/>
+
+                        <Bandeau fx:id="bandeau"/>
+                        <Champ fx:id="champMdp" libelle="Votre nouveau mot de passe"
+                               aide="Au moins 10 caractères, différent du mot de passe provisoire, sans votre nom ni votre email.">
+                            <StackPane alignment="CENTER_LEFT" styleClass="champ-icone">
+                                <PasswordField fx:id="nouveau"/>
+                                <FontIcon iconLiteral="mdal-lock" styleClass="icone-champ" mouseTransparent="true"/>
+                            </StackPane>
+                        </Champ>
+                        <Champ libelle="Confirmez le mot de passe">
+                            <StackPane alignment="CENTER_LEFT" styleClass="champ-icone">
+                                <PasswordField fx:id="confirmation"/>
+                                <FontIcon iconLiteral="mdal-lock" styleClass="icone-champ" mouseTransparent="true"/>
+                            </StackPane>
+                        </Champ>
+                        <Button fx:id="valider" text="Enregistrer et me connecter" styleClass="bouton-primaire, bouton-auth"
+                                defaultButton="true" maxWidth="Infinity" minWidth="-Infinity" onAction="#valider">
+                            <graphic><FontIcon iconLiteral="mdal-check_circle" styleClass="icone-blanche"/></graphic>
+                        </Button>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="note-auth">
+                            <FontIcon iconLiteral="mdal-info" styleClass="icone-note"/>
+                            <Label text="Votre mot de passe est confidentiel : personne d'autre que vous ne le connaîtra, pas même l'administrateur."
+                                   styleClass="discret" wrapText="true" minHeight="-Infinity" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+                <HBox spacing="6" alignment="CENTER">
+                    <FontIcon iconLiteral="mdmz-verified_user" styleClass="icone-pied-auth"/>
+                    <Label text="Accès réservé au personnel · connexion sécurisée et tracée" styleClass="pied-auth"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</HBox>

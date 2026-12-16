@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Administration › Comptes : recherche, suspension, réactivation et réinitialisation d'accès. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.ComptesController" spacing="16">
+
+    <Label text="Comptes" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <Label text="Comptes du personnel : recherchez, suspendez, réactivez ou réinitialisez un accès. Les agents d'accueil se créent dans la page Agents."
+           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+
+    <TextField fx:id="recherche" styleClass="champ-recherche" promptText="Email ou nom"/>
+    <Bandeau fx:id="bandeau"/>
+    <VBox spacing="10" styleClass="carte">
+        <!-- Un compte par ligne, rempli par le contrôleur -->
+        <VBox fx:id="liste" spacing="6"/>
+    </VBox>
+</VBox>

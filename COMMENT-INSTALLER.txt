@@ -1,0 +1,24 @@
+SunuSante - Installer l'application sur un nouveau PC Windows
+============================================================
+
+A faire une seule fois
+----------------------
+1. Installer Java 21 : https://adoptium.net  (choisir "Temurin 21", fichier .msi, tout laisser par defaut)
+2. Installer XAMPP : https://www.apachefriends.org  (garder le dossier C:\xampp)
+3. Ouvrir le panneau XAMPP (C:\xampp\xampp-control.exe) et cliquer sur "Start" en face de MySQL
+4. Decompresser le dossier SunuSante (par exemple dans Documents)
+5. Double-cliquer sur INSTALLER.bat : il cree la base de donnees et les comptes de demonstration
+
+Chaque fois qu'on veut utiliser l'application
+---------------------------------------------
+1. Panneau XAMPP : "Start" sur MySQL
+2. Double-cliquer sur SunuSante.bat
+
+Comptes de demonstration (mot de passe : Demo-SunuSante-2026)
+------------------------------------------------------------
+Agent d'accueil : accueil@sunusante.test
+Medecin         : c.diallo@sunusante.test
+Administrateur  : admin@sunusante.test
+
+Les emails ne partent pas pour de vrai : ils s'ecrivent dans le fichier logs\sunusante.log.
+Pour repartir de donnees de demonstration propres : relancer INSTALLER.bat (efface la base SunuSante de ce PC).

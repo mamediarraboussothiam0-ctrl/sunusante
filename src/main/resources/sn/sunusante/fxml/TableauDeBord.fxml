@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Administration › Tableau de bord : bandeau de bienvenue, indicateurs et délai moyen pour obtenir un rendez-vous. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:id="page" fx:controller="sn.sunusante.controller.TableauDeBordController" spacing="20">
+
+    <!-- Remplacé par le bandeau, les indicateurs et les délais une fois chargés -->
+    <ProgressIndicator fx:id="chargement"/>
+</VBox>

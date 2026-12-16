@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Accueil › Suivis à programmer : suivis demandés par les médecins, trop loin pour l'agenda déjà ouvert. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.SuivisAProgrammerController" spacing="16">
+
+    <Label text="Suivis à programmer" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <Label text="Rendez-vous de suivi demandés par les médecins pendant la consultation, trop loin pour l'agenda déjà ouvert (ex. « contrôle dans 3 mois »). Programmez-les dès que le médecin a des créneaux à cette date : le patient est prévenu selon sa préférence (email ou appel de l'accueil)."
+           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <Bandeau fx:id="bandeau"/>
+    <!-- Une carte par suivi, remplie par le contrôleur -->
+    <VBox fx:id="liste" spacing="12">
+        <ProgressIndicator/>
+    </VBox>
+</VBox>

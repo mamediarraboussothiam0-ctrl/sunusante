@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+
+<!-- Accueil › Patients : retrouver un patient au guichet (nom, téléphone ou numéro de dossier). -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.PatientsController" spacing="16">
+
+    <Label text="Patients" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <Label text="Tous les dossiers de l'hôpital : retrouvez un patient par son nom, son téléphone ou son numéro de dossier."
+           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <HBox spacing="12">
+        <TextField fx:id="recherche" styleClass="champ-recherche" HBox.hgrow="ALWAYS" onAction="#chercher"
+                   promptText="Nom et prénom, téléphone (77 123 45 67) ou numéro de dossier (SS-000123-4)"/>
+        <Button text="Nouveau patient (première visite)" styleClass="bouton-primaire" maxWidth="320"
+                minWidth="-Infinity" onAction="#nouveauPatient"/>
+    </HBox>
+    <Bandeau fx:id="bandeau"/>
+    <VBox spacing="10" styleClass="carte">
+        <!-- Résultats de la recherche, remplis par le contrôleur -->
+        <VBox fx:id="resultats" spacing="0">
+            <Label text="Tapez au moins deux lettres du nom, ou quatre chiffres du téléphone."
+                   styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+        </VBox>
+    </VBox>
+</VBox>

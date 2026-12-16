@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.controller.Bandeau?>
+<?import sn.sunusante.controller.Champ?>
+
+<!-- Médecin › Disponibilités : plages de consultation, absences, créneau exceptionnel. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sn.sunusante.controller.DisponibilitesController" spacing="20">
+
+    <Label text="Mes disponibilités" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <Label text="Définissez vos jours et heures de consultation : les créneaux proposés aux patients sont générés automatiquement sur les 8 prochaines semaines."
+           styleClass="sous-titre" wrapText="true" minHeight="-Infinity"/>
+    <Bandeau fx:id="bandeau"/>
+
+    <!-- Plages de consultation -->
+    <VBox spacing="10" styleClass="carte">
+        <Label text="Plages de consultation" styleClass="titre-carte"/>
+        <VBox fx:id="listePlages" spacing="8"/>
+        <Separator/>
+        <Label text="Nouvelle plage" wrapText="true" minHeight="-Infinity"/>
+        <FlowPane hgap="16" vgap="12">
+            <Champ libelle="Jour" prefWidth="150">
+                <ComboBox fx:id="jour" prefWidth="150"/>
+            </Champ>
+            <Champ libelle="De" prefWidth="110">
+                <ComboBox fx:id="debut" prefWidth="110"/>
+            </Champ>
+            <Champ libelle="À" prefWidth="110">
+                <ComboBox fx:id="fin" prefWidth="110"/>
+            </Champ>
+            <Champ libelle="Durée d'une consultation" prefWidth="190">
+                <ComboBox fx:id="duree" prefWidth="190"/>
+            </Champ>
+            <Champ libelle="Lieu" prefWidth="300">
+                <ComboBox fx:id="lieuPlage" prefWidth="300"/>
+            </Champ>
+            <Champ libelle="À partir du" prefWidth="150">
+                <DatePicker fx:id="aPartirDu" prefWidth="150"/>
+            </Champ>
+        </FlowPane>
+        <Label fx:id="apercu" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+        <Button fx:id="ajouter" text="Ajouter la plage" styleClass="bouton-primaire" maxWidth="260" minWidth="-Infinity"
+                onAction="#ajouterPlage"/>
+    </VBox>
+
+    <!-- Absences -->
+    <VBox spacing="10" styleClass="carte">
+        <Label text="Absences (congé, mission, formation…)" styleClass="titre-carte"/>
+        <VBox fx:id="listeAbsences" spacing="8"/>
+        <Separator/>
+        <FlowPane hgap="16" vgap="12">
+            <Champ libelle="Du" prefWidth="150">
+                <DatePicker fx:id="absenceDu" prefWidth="150" promptText="jj/mm/aaaa"/>
+            </Champ>
+            <Champ libelle="Au (inclus)" prefWidth="150">
+                <DatePicker fx:id="absenceAu" prefWidth="150" promptText="jj/mm/aaaa"/>
+            </Champ>
+            <Champ libelle="Type" prefWidth="150">
+                <ComboBox fx:id="typeAbsence" prefWidth="150"/>
+            </Champ>
+            <Champ libelle="Motif" prefWidth="320">
+                <TextField fx:id="motifAbsence" prefWidth="320" promptText="Interne, jamais communiqué aux patients"/>
+            </Champ>
+        </FlowPane>
+        <Button fx:id="declarer" text="Déclarer l'absence…" styleClass="bouton-primaire" maxWidth="260" minWidth="-Infinity"
+                onAction="#declarerAbsence"/>
+    </VBox>
+
+    <!-- Créneau exceptionnel -->
+    <VBox spacing="10" styleClass="carte">
+        <Label text="Créneau exceptionnel" styleClass="titre-carte"/>
+        <Label text="Pour recevoir un patient en dehors de vos plages habituelles (urgence relative, suivi rapproché…)."
+               styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+        <FlowPane hgap="16" vgap="12">
+            <Champ libelle="Date" prefWidth="150">
+                <DatePicker fx:id="dateExceptionnelle" prefWidth="150" promptText="jj/mm/aaaa"/>
+            </Champ>
+            <Champ libelle="Heure" prefWidth="110">
+                <ComboBox fx:id="heureExceptionnelle" prefWidth="110"/>
+            </Champ>
+            <Champ libelle="Durée" prefWidth="150">
+                <ComboBox fx:id="dureeExceptionnelle" prefWidth="150"/>
+            </Champ>
+            <Champ libelle="Lieu" prefWidth="300">
+                <ComboBox fx:id="lieuExceptionnel" prefWidth="300"/>
+            </Champ>
+        </FlowPane>
+        <Button fx:id="ouvrir" text="Ouvrir le créneau" styleClass="bouton-secondaire" maxWidth="260" minWidth="-Infinity"
+                onAction="#ouvrirCreneau"/>
+    </VBox>
+</VBox>
