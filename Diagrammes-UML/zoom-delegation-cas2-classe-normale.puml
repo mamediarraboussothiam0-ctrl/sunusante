@@ -1,0 +1,55 @@
+@startuml Zoom_Cas2_ClasseNormale
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 15
+skinparam ArrowFontStyle bold
+skinparam nodesep 120
+skinparam ranksep 120
+skinparam class {
+  BackgroundColor #F5FAFF
+  BorderColor #2B6CB0
+  ArrowColor #2B6CB0
+  HeaderBackgroundColor #D6E9FA
+}
+
+title Cas 2 : Delegation, classe normale
+
+abstract class Utilisateur {
+  - nom : String
+  - email : String
+  - motDePasseHache : String
+  - statut : StatutCompte
+  + seConnecter() : boolean
+}
+class Administrateur {
+  + gererComptes() : void
+  + gererParametres() : void
+}
+class SuperAdministrateur {
+  + creerAdministrateur() : void
+  + deleguer() : void
+  + retirerDelegation() : void
+}
+enum DroitAdmin {
+  gererComptes
+  gererSpecialites
+  gererParametres
+  traiterDoublons
+  consulterAudit
+}
+Utilisateur <|-- Administrateur
+class Delegation {
+  - idDelegation : int
+  - droits : DroitAdmin [1..*]
+  - dateDebut : Date
+  - dateFin : Date
+  - active : boolean
+}
+Administrateur <|-- SuperAdministrateur
+SuperAdministrateur "1..1" -right- "0..*" Delegation : accorde >
+Delegation "0..*" -up- "1..1" Administrateur : est recue par >
+Delegation ..> DroitAdmin
+@enduml

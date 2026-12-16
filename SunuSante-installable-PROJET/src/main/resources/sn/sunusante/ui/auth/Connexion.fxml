@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Connexion » (MVC) : mise en page seulement. Contrôleur = ConnexionController, Modèle = AuthService. -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+<?import sn.sunusante.ui.composants.Champ?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.auth.ConnexionController" styleClass="ecran-auth">
+    <fx:include source="PanneauMarque.fxml"/>
+    <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="sans-bordure" HBox.hgrow="ALWAYS">
+        <StackPane>
+            <padding><Insets topRightBottomLeft="32"/></padding>
+            <VBox spacing="14" maxWidth="440" styleClass="formulaire-auth">
+                <Label text="Connexion" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+                <Label text="Accueil, médecins et administration de l'hôpital." styleClass="sous-titre"
+                       wrapText="true" minHeight="-Infinity"/>
+                <Bandeau fx:id="bandeau"/>
+                <Champ libelle="Adresse email">
+                    <TextField fx:id="email" promptText="prenom.nom@hopital.sn"/>
+                </Champ>
+                <Champ libelle="Mot de passe">
+                    <PasswordField fx:id="motDePasse"/>
+                </Champ>
+                <HBox alignment="CENTER_RIGHT">
+                    <Button text="Mot de passe oublié ou premier accès ?" styleClass="bouton-lien"
+                            onAction="#motDePasseOublie"/>
+                </HBox>
+                <Button minWidth="-Infinity" fx:id="seConnecter" text="Se connecter" styleClass="bouton-primaire" defaultButton="true"
+                        maxWidth="Infinity" onAction="#seConnecter"/>
+                <Label text="Les patients n'ont pas de compte : leur dossier est créé à l'accueil lors de leur première visite."
+                       styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</HBox>

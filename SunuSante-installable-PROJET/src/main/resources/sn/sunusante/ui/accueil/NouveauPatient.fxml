@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Nouveau patient » (accueil) : fiche de première visite en deux cartes (Identité, Contact). -->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+<?import sn.sunusante.ui.composants.Champ?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.accueil.NouveauPatientController" spacing="16">
+    <fx:define>
+        <ToggleGroup fx:id="sexe"/>
+    </fx:define>
+
+    <Label text="Nouveau patient" styleClass="titre"/>
+    <Label text="Première visite : remplissez la fiche avec la pièce d'identité du patient. Un numéro de dossier lui est attribué ; notez-le sur son carnet de santé."
+           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <Bandeau fx:id="bandeau"/>
+
+    <VBox spacing="10" styleClass="carte">
+        <Label text="Identité" styleClass="titre-carte"/>
+        <GridPane hgap="20" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+            <Champ fx:id="cPrenom" libelle="Prénom(s)" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <TextField fx:id="prenom"/>
+            </Champ>
+            <Champ fx:id="cNom" libelle="Nom" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <TextField fx:id="nom"/>
+            </Champ>
+            <Champ fx:id="cNaissance" libelle="Date de naissance" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <VBox spacing="6">
+                    <DatePicker fx:id="naissance" promptText="jj/mm/aaaa" maxWidth="Infinity"/>
+                    <CheckBox fx:id="anneeSeule" text="Seule l'année est connue"/>
+                </VBox>
+            </Champ>
+            <Champ fx:id="cSexe" libelle="Sexe" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <HBox styleClass="choix-segmente">
+                    <ToggleButton text="Féminin" userData="F" toggleGroup="$sexe"/>
+                    <ToggleButton text="Masculin" userData="M" toggleGroup="$sexe"/>
+                </HBox>
+            </Champ>
+            <Champ fx:id="cNin" libelle="N° de la pièce d'identité" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <TextField fx:id="nin" promptText="facultatif"/>
+            </Champ>
+            <Champ libelle="Prise en charge" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <ComboBox fx:id="couverture"/>
+            </Champ>
+            <Champ libelle="Organisme (IPM, mutuelle…)" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <TextField fx:id="organisme"/>
+            </Champ>
+        </GridPane>
+    </VBox>
+
+    <VBox spacing="10" styleClass="carte">
+        <Label text="Contact" styleClass="titre-carte"/>
+        <GridPane hgap="20" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+            <Champ fx:id="cTelephone" libelle="Téléphone" aide="Celui d'un proche si le patient n'en a pas."
+                   GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <TextField fx:id="telephone" promptText="77 123 45 67"/>
+            </Champ>
+            <Champ fx:id="cEmail" libelle="Email" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <TextField fx:id="email" promptText="facultatif"/>
+            </Champ>
+            <Champ fx:id="cPreference" libelle="Prévenir le patient par"
+                   aide="Email ou SMS : envoyés automatiquement. Appel : la veille, dans votre liste d'appels."
+                   GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <ComboBox fx:id="preference"/>
+            </Champ>
+            <Champ fx:id="cCommune" libelle="Commune" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <TextField fx:id="commune" text="Thiès"/>
+            </Champ>
+            <Champ fx:id="cAdresse" libelle="Quartier / adresse" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <TextField fx:id="adresse"/>
+            </Champ>
+            <Champ libelle="Personne à prévenir" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <TextField fx:id="urgenceNom"/>
+            </Champ>
+            <Champ fx:id="cUrgenceTel" libelle="Son téléphone" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <TextField fx:id="urgenceTel"/>
+            </Champ>
+        </GridPane>
+    </VBox>
+
+    <HBox spacing="10">
+        <CheckBox fx:id="identiteVue" selected="true"/>
+        <Label text="J'ai vérifié la pièce d'identité du patient (sinon, le dossier reste provisoire jusqu'à sa présentation)"
+               wrapText="true" minHeight="-Infinity" HBox.hgrow="ALWAYS" onMouseClicked="#basculerIdentite"/>
+    </HBox>
+
+    <VBox fx:id="zoneHomonymes" spacing="10" styleClass="carte, carte-alerte" visible="false" managed="false">
+        <Label text="Ce patient est peut-être déjà enregistré" styleClass="titre-carte"/>
+        <Label text="Vérifiez avec lui (téléphone, quartier, pièce d'identité) avant de créer un second dossier :"
+               wrapText="true" minHeight="-Infinity"/>
+        <VBox fx:id="listeHomonymes" spacing="8"/>
+        <Button minWidth="-Infinity" fx:id="creerQuandMeme" text="Personne différente : créer quand même" styleClass="bouton-secondaire"
+                maxWidth="360" onAction="#creerQuandMeme"/>
+    </VBox>
+
+    <Button minWidth="-Infinity" fx:id="creer" text="Créer le dossier" styleClass="bouton-primaire" defaultButton="true" maxWidth="280"
+            onAction="#creer"/>
+</VBox>

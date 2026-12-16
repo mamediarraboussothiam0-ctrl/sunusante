@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Aujourd'hui » du médecin : compteurs + patients du jour. -->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.medecin.JourneeMedecinController" spacing="20">
+    <Label fx:id="bonjour" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <Label fx:id="date" styleClass="sous-titre"/>
+    <Bandeau fx:id="bandeau"/>
+    <HBox spacing="16">
+        <VBox spacing="10" styleClass="carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="attendus" text="–" styleClass="compteur"/>
+            <Label text="Attendus" styleClass="discret"/>
+        </VBox>
+        <VBox spacing="10" styleClass="carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="arrives" text="–" styleClass="compteur"/>
+            <Label text="Arrivés" styleClass="discret"/>
+        </VBox>
+        <VBox spacing="10" styleClass="carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="vus" text="–" styleClass="compteur"/>
+            <Label text="Vus" styleClass="discret"/>
+        </VBox>
+        <VBox spacing="10" styleClass="carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="libres" text="–" styleClass="compteur"/>
+            <Label text="Créneaux libres" styleClass="discret"/>
+        </VBox>
+    </HBox>
+    <VBox fx:id="liste" spacing="10" styleClass="carte">
+        <Label text="Patients du jour" styleClass="titre-carte"/>
+        <ProgressIndicator/>
+    </VBox>
+</VBox>

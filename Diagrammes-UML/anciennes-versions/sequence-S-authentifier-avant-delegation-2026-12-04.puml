@@ -1,0 +1,49 @@
+@startuml Sequence_S_authentifier
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #2B6CB0
+skinparam sequence {
+  LifeLineBorderColor #2B6CB0
+  ParticipantBorderColor #2B6CB0
+  ParticipantBackgroundColor #E1F5FE
+  ActorBorderColor #2B6CB0
+  ActorBackgroundColor #E1F5FE
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+
+title Diagramme de sequence - S'authentifier
+
+actor "Utilisateur" as U
+participant "Controleur" as C
+database "Base de donnee" as BD
+
+U -> C : demandeAuthentification()
+C --> U : demandeDeParametreAuth()
+
+loop 1..5 (tant que les identifiants sont incorrects)
+  U -> C : fournirParametre(email, motDePasse)
+  C -> BD : demandeVerification(email)
+  BD --> C : reponse requete
+  C -> C : comparer le mot de passe
+
+  alt si email existe et mot de passe correct
+    C --> U : affiche espace de son role
+  else mot de passe provisoire (premier acces)
+    C --> U : demander de choisir son propre mot de passe
+  else email ou mot de passe incorrect
+    C -> BD : enregistrer l'echec
+    C --> U : identifiants incorrects (il reste N essais)
+  end
+end
+
+opt apres 5 echecs
+  C --> U : connexion bloquee pendant 5 minutes
+end
+
+
+@enduml

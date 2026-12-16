@@ -1,0 +1,69 @@
+@startuml Sequence_Prendre_un_rendez_vous
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam monochrome false
+skinparam ArrowColor #000000
+skinparam sequence {
+  LifeLineBorderColor #000000
+  ParticipantBorderColor #000000
+  ParticipantBackgroundColor #FFFFFF
+  ActorBorderColor #000000
+  ActorBackgroundColor #FFFFFF
+  GroupBorderColor #000000
+  GroupBackgroundColor #FFFFFF
+  ReferenceBorderColor #000000
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+
+title Diagramme de sequence - Prendre un rendez-vous
+
+actor "Agent accueil" as A
+participant "Controleur" as C
+database "Base de donnee" as BD
+actor "Patient" as P #C8E6C9
+
+ref#C8E6C9 over A, C :<color:#2E7D32><b>S'authentifier</b></color>
+
+A -> C : selectionner un patient
+
+A -[#2E7D32,bold]> C : <color:#2E7D32><b>choisir la specialite</b></color>
+C -[#2E7D32,bold]> BD : <color:#2E7D32><b>rechercher les medecins de la specialite</b></color>
+BD -[#2E7D32,bold]-> C : <color:#2E7D32><b>renvoie la liste des medecins</b></color>
+C -[#2E7D32,bold]-> A : <color:#2E7D32><b>afficher les medecins</b></color>
+
+A -> C : choisir le medecin specialiste
+C -> BD : rechercher les creneaux disponible
+BD --> C : renvoie liste creneaux disponible
+C --> A : afficher <color:#2E7D32><b>les jours disponibles</b></color>
+A -[#2E7D32,bold]> C : <color:#2E7D32><b>choisir un jour</b></color>
+C --> A : afficher la liste des creneaux disponible <color:#2E7D32><b>de ce jour</b></color>
+
+note right of A #C8E6C9
+  <color:#2E7D32><b>Un creneau deja pris</b></color>
+  <color:#2E7D32><b>n'apparait pas dans la liste.</b></color>
+end note
+
+A -> C : choisir un creneau et confirmer
+C -[#2E7D32,bold]> BD : <color:#2E7D32><b>verifier que le creneau est toujours libre</b></color>
+BD -[#2E7D32,bold]-> C : <color:#2E7D32><b>reponse</b></color>
+
+alt <color:#2E7D32><b>creneau toujours libre</b></color>
+  C -> BD : <color:#2E7D32><b>enregistrer le rendez-vous</b></color>
+  C -[#2E7D32,bold]> BD : <color:#2E7D32><b>passer le creneau de LIBRE a RESERVE</b></color>
+  C --> A : affichage de rendez-vous creer
+  C -[#2E7D32,bold]>> P : <color:#2E7D32><b>email de confirmation (si le patient prefere l'email)</b></color>
+else #C8E6C9 <color:#2E7D32><b>creneau pris entre-temps par un autre agent</b></color>
+  C -[#2E7D32,bold]-> A : <color:#2E7D32><b>« Ce creneau vient d'etre reserve. Choisissez une autre heure. »</b></color>
+end
+
+legend bottom
+  NOIR : travail des collegues
+  <color:#2E7D32><b>VERT</b></color> : ajouts (suggestions)
+endlegend
+
+@enduml

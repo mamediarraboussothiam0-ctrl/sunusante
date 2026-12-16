@@ -1,0 +1,114 @@
+@startuml CasUtilisation_Administrateur
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #2B6CB0
+skinparam usecase {
+  BackgroundColor #E1F5FE
+  BorderColor #2B6CB0
+}
+skinparam rectangle {
+  BorderColor #2B6CB0
+  FontSize 16
+  FontStyle bold
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+
+title Diagramme de cas d'utilisation - Super administrateur et Administrateur delegue
+
+actor "Administrateur\ndelegue" as AD
+actor "Super administrateur" as SA
+
+
+rectangle "SUNUSANTE" {
+  usecase "Consulter le tableau de bord" as UC_TB
+  usecase "Gerer le personnel medical" as UC_PM
+  usecase "Creation du compte medecin" as UC_PM1
+  usecase "Modifier le profil du medecin" as UC_PM2
+  usecase "Desactiver le profil du medecin" as UC_PM3
+  usecase "Gerer les agents" as UC_AG
+  usecase "Creation du compte agent" as UC_AG1
+  usecase "Modifier les informations" as UC_AG2
+  usecase "Gerer les comptes" as UC_CP
+  usecase "Suspendre un compte" as UC_CP1
+  usecase "Reactiver un compte" as UC_CP2
+  usecase "Reinitialiser l'acces" as UC_CP3
+  usecase "Gerer les specialites et services" as UC_SS
+  usecase "Ajout des specialites" as UC_SS1
+  usecase "Ajout des services" as UC_SS2
+  usecase "Gerer les parametres" as UC_PA
+  usecase "Consulter le journal d'audit" as UC_JA
+  usecase "Exporter le journal en CSV" as UC_JA1
+  usecase "Creer un administrateur" as UC_CA
+  usecase "Deleguer ses taches" as UC_DE
+  usecase "Retirer la delegation" as UC_RD
+  usecase "Executer les taches deleguees" as UC_EX
+  usecase "**S'authentifier**" as UC_AUTH
+  usecase "Reinitialiser le mot de passe oublie" as UC_MDP
+  usecase "Changer le mot de passe provisoire" as UC_MDP2
+}
+
+' L'administrateur delegue : executerTacheDelegue()
+AD --> UC_EX
+
+' Le super administrateur : creerAdmin(), deleguerTache(), retirerDelegation()
+' et les taches de gestion qu'il peut deleguer
+SA --> UC_TB
+SA --> UC_PM
+SA --> UC_AG
+SA --> UC_CP
+SA --> UC_SS
+SA --> UC_PA
+SA --> UC_JA
+SA --> UC_CA
+SA --> UC_DE
+SA --> UC_RD
+
+' Taches que l'administrateur delegue peut executer
+UC_EX <.. UC_TB : <<extend>>
+UC_EX <.. UC_PM : <<extend>>
+UC_EX <.. UC_AG : <<extend>>
+UC_EX <.. UC_CP : <<extend>>
+UC_EX <.. UC_SS : <<extend>>
+UC_EX <.. UC_PA : <<extend>>
+UC_EX <.. UC_JA : <<extend>>
+
+UC_PM <.. UC_PM1 : <<extend>>
+UC_PM <.. UC_PM2 : <<extend>>
+UC_PM <.. UC_PM3 : <<extend>>
+UC_AG <.. UC_AG1 : <<extend>>
+UC_AG <.. UC_AG2 : <<extend>>
+UC_CP <.. UC_CP1 : <<extend>>
+UC_CP <.. UC_CP2 : <<extend>>
+UC_CP <.. UC_CP3 : <<extend>>
+UC_SS <.. UC_SS1 : <<extend>>
+UC_SS <.. UC_SS2 : <<extend>>
+UC_JA <.. UC_JA1 : <<extend>>
+
+UC_TB ....> UC_AUTH : <<include>>
+UC_PM ....> UC_AUTH : <<include>>
+UC_AG ....> UC_AUTH : <<include>>
+UC_CP ....> UC_AUTH : <<include>>
+UC_SS ....> UC_AUTH : <<include>>
+UC_PA ....> UC_AUTH : <<include>>
+UC_JA ....> UC_AUTH : <<include>>
+UC_CA ....> UC_AUTH : <<include>>
+UC_DE ....> UC_AUTH : <<include>>
+UC_RD ....> UC_AUTH : <<include>>
+UC_EX ....> UC_AUTH : <<include>>
+UC_AUTH <.. UC_MDP : <<extend>>
+UC_AUTH <.. UC_MDP2 : <<extend>>
+
+note bottom of AD
+  L'administrateur delegue execute les taches
+  que le super administrateur lui a deleguees,
+  seulement si sa delegation est active
+  (delegationActive = vrai).
+end note
+
+@enduml

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Mes patients » (médecin). -->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.medecin.MesPatientsController" spacing="16">
+    <Label text="Mes patients" styleClass="titre"/>
+    <Label text="Patients venus en consultation chez vous, ou attendus dans les 48 heures." styleClass="discret"
+           wrapText="true" minHeight="-Infinity"/>
+    <TextField fx:id="recherche" promptText="Nom ou numéro de dossier" styleClass="champ-recherche"/>
+    <Bandeau fx:id="bandeau"/>
+    <VBox fx:id="liste" spacing="8"/>
+</VBox>

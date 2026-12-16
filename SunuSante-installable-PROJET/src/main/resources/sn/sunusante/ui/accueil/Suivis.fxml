@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Suivis à programmer » (accueil). -->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.accueil.SuivisController" spacing="16">
+    <Label text="Suivis à programmer" styleClass="titre"/>
+    <Label text="Rendez-vous de suivi demandés par les médecins pendant la consultation, trop loin pour l'agenda déjà ouvert (ex. « contrôle dans 3 mois »). Programmez-les dès que le médecin a des créneaux à cette date : le patient est prévenu selon sa préférence (email, SMS, ou appel de l'accueil)."
+           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <Bandeau fx:id="bandeau"/>
+    <VBox fx:id="liste" spacing="12">
+        <ProgressIndicator/>
+    </VBox>
+</VBox>

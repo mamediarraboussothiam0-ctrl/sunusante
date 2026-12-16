@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Bandeau patient du dossier médical : ce qu'il faut voir d'un coup d'œil avant d'examiner. -->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.medecin.DossierMedicalController" spacing="8" styleClass="carte, bandeau-patient">
+    <Label fx:id="nomPatient" styleClass="titre"/>
+    <Label fx:id="infosPatient" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <HBox fx:id="identite" spacing="10" alignment="CENTER_LEFT"/>
+    <FlowPane fx:id="allergies" hgap="8" vgap="6"/>
+</VBox>

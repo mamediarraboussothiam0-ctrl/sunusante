@@ -1,0 +1,412 @@
+@startuml SunuSante_DiagrammeClasses_corrige
+' Diagramme de classes SunuSante - version corrigee
+' Vert   = classe ou enumeration NOUVELLE
+' Orange = classe ou enumeration MODIFIEE
+' Rouge  = attribut, valeur ou association corrige
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam nodesep 90
+skinparam ranksep 100
+skinparam ArrowFontSize 13
+skinparam ArrowFontStyle bold
+skinparam class {
+  BackgroundColor #E8F4FD
+  BorderColor #2B6CB0
+  ArrowColor #2B6CB0
+  BackgroundColor<<nouveau>> #D5F5D5
+  BorderColor<<nouveau>> #2E7D32
+  BackgroundColor<<modifie>> #FFE9C7
+  BorderColor<<modifie>> #E07B00
+}
+
+title Diagramme de classes SunuSante - version corrigee et completee
+
+' ================= Utilisateurs =================
+abstract class Utilisateur <<modifie>> {
+  - idUtilisateur : int
+  - nom : String
+  - prenom : String
+  - email : String
+  - telephone : String
+  - <color:#C00000>**motDePasseHache : String**</color>
+  - <color:#C00000>**statut : StatutCompte**</color>
+  - <color:#C00000>**tentativesEchouees : int**</color>
+  - <color:#C00000>**verrouilleJusqua : DateHeure**</color>
+  - dateCreation : Date
+  + seConnecter() : boolean
+  + seDeconnecter() : void
+}
+note right of Utilisateur
+  <color:#C00000>**Supprime :**</color> attribut role
+  et enumeration RoleUtilisateur.
+  Le role est donne par la sous-classe.
+end note
+
+class Medecin {
+  - <color:#C00000>**titre : Titre**</color>
+  - numeroOrdre : String
+  - dureeConsultation : int
+  - <color:#C00000>**actif : boolean**</color>
+  + gererDisponibilite() : void
+  + realiserConsultation() : void
+}
+
+class AgentAccueil <<nouveau>> {
+  + creerDossier() : void
+  + enregistrerRendezVous() : void
+}
+
+class SuperAdministrateur <<nouveau>> {
+  + gererComptes() : void
+  + gererParametres() : void
+  + creerAdministrateur() : void
+  + deleguer(admin : Administrateur) : void
+  + retirerDelegation(admin : Administrateur) : void
+}
+
+class Administrateur <<nouveau>> {
+  - <color:#C00000>**delegationActive : boolean**</color>
+}
+note right of Administrateur
+  Herite des taches du super administrateur.
+  Il ne peut les faire que si delegationActive = vrai.
+  Le super administrateur delegue quand il est
+  indisponible et retire la delegation a tout moment.
+  <color:#C00000>**deleguer(), retirerDelegation() et**</color>
+  <color:#C00000>**creerAdministrateur() sont reservees**</color>
+  <color:#C00000>**au super administrateur.**</color>
+end note
+
+Utilisateur <|-- Medecin
+Utilisateur <|-[#C00000,bold]- AgentAccueil
+Utilisateur <|-[#C00000,bold]- SuperAdministrateur
+SuperAdministrateur <|-[#C00000,bold]- Administrateur
+
+SuperAdministrateur "1..1" -[#C00000,bold]- "0..*" Utilisateur : <color:#C00000>est responsable de</color>
+note top of SuperAdministrateur
+  1..1 : chaque compte a UN responsable.
+  Exception : le compte du premier super
+  administrateur est cree a l'installation.
+end note
+SuperAdministrateur "1..1" -[#C00000,bold]- "0..*" Administrateur : <color:#C00000>delegue a</color>
+
+' ================= Organisation =================
+class Specialite {
+  - idSpecialite : int
+  - libelle : String
+  - description : String
+  - sensible : boolean
+  - active : boolean
+  - <color:#C00000>**motsCles : String**</color>
+}
+
+class Service {
+  - idService : int
+  - nom : String
+  - localisation : String
+  - telephone : String
+  - <color:#C00000>**actif : boolean**</color>
+}
+
+' ================= Disponibilites =================
+class PlageDisponibilite <<nouveau>> {
+  - idPlage : int
+  - jour : JourSemaine
+  - heureDebut : Heure
+  - heureFin : Heure
+  - dureeMinutes : int
+  - <color:#C00000>**valideDu : Date**</color>
+  - <color:#C00000>**valideAu : Date**</color>
+  - active : boolean
+  + desactiver() : void
+}
+
+class Indisponibilite <<nouveau>> {
+  - idIndisponibilite : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - type : TypeIndisponibilite
+  - motif : String
+}
+
+class Creneau <<modifie>> {
+  - idCreneau : int
+  - <color:#C00000>**debut : DateHeure**</color>
+  - <color:#C00000>**fin : DateHeure**</color>
+  - statut : StatutCreneau
+  - <color:#C00000>**motifBlocage : String**</color>
+  + estLibre() : boolean
+}
+
+' ================= Patient et rendez-vous =================
+class Patient {
+  - idPatient : int
+  - nom : String
+  - prenom : String
+  - dateNaissance : Date
+  - <color:#C00000>**nin : String {unique}**</color>
+  - <color:#C00000>**precisionNaissance : PrecisionNaissance**</color>
+  - <color:#C00000>**contactUrgenceNom : String**</color>
+  - <color:#C00000>**contactUrgenceTel : String**</color>
+  - <color:#C00000>**couverture : CouvertureType**</color>
+  - <color:#C00000>**couvertureOrganisme : String**</color>
+  - sexe : Sexe
+  - telephone : String
+  - email : String
+  - <color:#C00000>**preferenceContact : CanalNotification**</color>
+  - adresse : String
+  - commune : String
+}
+
+class DossierPatient {
+  - idDossier : int
+  - numeroDossier : String
+  - statut : StatutDossier
+  - <color:#C00000>**identiteVerifieeLe : DateHeure**</color>
+  - dateCreation : Date
+  + <color:#C00000>**valider() : void**</color>
+}
+
+class RendezVous {
+  - idRDV : int
+  - reference : String
+  - type : TypeRendezVous
+  - statut : StatutRendezVous
+  - <color:#C00000>**motifPatient : String**</color>
+  - <color:#C00000>**motifAnnulation : String**</color>
+  - <color:#C00000>**prioritaireJusqua : DateHeure**</color>
+  - dateCreation : Date
+  + annuler() : void
+  + reporter() : void
+}
+
+class Consultation {
+  - idConsultation : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - motif : String
+  - <color:#C00000>**observations : String**</color>
+  - diagnostic : String
+  - traitement : String
+  - <color:#C00000>**conclusion : String**</color>
+  - <color:#C00000>**recommandations : String**</color>
+  - suiviNecessaire : boolean
+  - statut : StatutConsultation
+  - <color:#C00000>**dateCloture : DateHeure**</color>
+  + cloturer() : void
+}
+
+class Antecedent <<nouveau>> {
+  - idAntecedent : int
+  - type : TypeAntecedent
+  - libelle : String
+  - details : String
+  - annee : int
+}
+
+class Allergie <<nouveau>> {
+  - idAllergie : int
+  - substance : String
+  - reaction : String
+  - severite : Severite
+}
+
+class Prescription {
+  - idPrescription : int
+  - medicament : String
+  - posologie : String
+  - duree : String
+}
+
+class Notification <<modifie>> {
+  - idNotification : int
+  - canal : CanalNotification
+  - <color:#C00000>**type : TypeNotification**</color>
+  - <color:#C00000>**destinataire : String**</color>
+  - sujet : String
+  - <color:#C00000>**corps : String**</color>
+  - statut : StatutNotification
+  - dateEnvoi : DateHeure
+}
+
+' ================= Associations =================
+AgentAccueil "1..1" -[#C00000,bold]- "0..*" DossierPatient : <color:#C00000>ouvre</color>
+AgentAccueil "0..1" -[#C00000,bold]- "0..*" RendezVous : <color:#C00000>fixe</color>
+Medecin "0..1" -[#C00000,bold]- "0..*" RendezVous : <color:#C00000>fixe (suivi)</color>
+note "<color:#C00000>**{chaque rendez-vous est fixe soit par**</color>\n<color:#C00000>**un agent d'accueil, soit par un medecin}**</color>" as NoteFixe
+NoteFixe .. RendezVous
+
+Medecin "0..*" -- "1..1" Specialite : exerce
+SuperAdministrateur "1..1" -[#C00000,bold]- "0..*" Specialite : <color:#C00000>gere</color>
+Medecin "0..*" -- "1..1" Service : rattache a
+
+Medecin "1..1" -[#C00000,bold]- "0..*" PlageDisponibilite : <color:#C00000>definit</color>
+PlageDisponibilite "0..1" -[#C00000,bold]- "0..*" Creneau : <color:#C00000>genere</color>
+Service "1..1" -[#C00000,bold]- "0..*" PlageDisponibilite : <color:#C00000>accueille</color>
+Service "1..1" -[#C00000,bold]- "0..*" Creneau : <color:#C00000>accueille</color>
+Medecin "1..1" -- "0..*" Creneau : propose
+Medecin "1..1" -[#C00000,bold]- "0..*" Indisponibilite : <color:#C00000>declare</color>
+Indisponibilite "0..1" -[#C00000,bold]- "0..*" Creneau : <color:#C00000>bloque</color>
+
+Patient "1..1" *-- "1..1" DossierPatient : possede
+DossierPatient "1..1" -- "0..*" RendezVous : concerne
+RendezVous "0..*" -- "1..1" Creneau : occupe
+note on link
+  <color:#C00000>**{un seul rendez-vous actif par creneau}**</color>
+end note
+
+DossierPatient "1..1" *-[#C00000,bold]- "0..*" Antecedent : <color:#C00000>contient</color>
+DossierPatient "1..1" *-[#C00000,bold]- "0..*" Allergie : <color:#C00000>contient</color>
+Medecin "1..1" -[#C00000,bold]- "0..*" Antecedent : <color:#C00000>saisit</color>
+Medecin "1..1" -[#C00000,bold]- "0..*" Allergie : <color:#C00000>saisit</color>
+
+RendezVous "0..1" -- "0..*" Notification : prevenir
+Utilisateur "0..1" -[#C00000,bold]- "0..*" Notification : <color:#C00000>recoit</color>
+Patient "0..1" -[#C00000,bold]- "0..*" Notification : <color:#C00000>recoit</color>
+AgentAccueil "0..1" -[#C00000,bold]- "0..*" Notification : <color:#C00000>passe l'appel</color>
+
+RendezVous "1..1" -- "0..1" Consultation : donner lieu
+Consultation "0..1" -- "0..*" RendezVous : programmer suivi
+RendezVous "0..1" -[#C00000,bold]- "0..1" RendezVous : <color:#C00000>remplace</color>
+Consultation "1..1" *-- "0..*" Prescription : prescrire
+
+note bottom of PlageDisponibilite
+  Un creneau exceptionnel n'a pas de plage :
+  d'ou la multiplicite 0..1 cote plage.
+end note
+
+' ================= Enumerations =================
+enum JourSemaine <<nouveau>> {
+  lundi
+  mardi
+  mercredi
+  jeudi
+  vendredi
+  samedi
+  dimanche
+}
+
+enum StatutCompte <<nouveau>> {
+  enAttenteVerification
+  actif
+  suspendu
+  desactive
+}
+
+enum TypeNotification <<nouveau>> {
+  <color:#C00000>**bienvenue**</color>
+  confirmationRdv
+  reportRdv
+  annulationRdv
+  <color:#C00000>**premierRappel**</color>
+  <color:#C00000>**secondRappel**</color>
+  <color:#C00000>**rdvAReprogrammer**</color>
+  suiviRdv
+  compteCree
+  codeReinitialisation
+}
+
+enum TypeAntecedent <<nouveau>> {
+  medical
+  chirurgical
+  familial
+  gynecoObstetrical
+  modeDeVie
+}
+
+enum Severite <<nouveau>> {
+  legere
+  moderee
+  severe
+}
+
+enum TypeIndisponibilite <<nouveau>> {
+  conge
+  mission
+  formation
+  maladie
+  urgence
+  autre
+}
+
+enum StatutRendezVous <<modifie>> {
+  confirme
+  arrive
+  <color:#C00000>**enConsultation**</color>
+  termine
+  absent
+  <color:#C00000>**annulePatient**</color>
+  reporte
+  <color:#C00000>**aReprogrammer**</color>
+}
+
+enum StatutDossier <<modifie>> {
+  provisoire
+  valide
+}
+
+enum CouvertureType <<nouveau>> {
+  aucune
+  ipm
+  assurance
+  mutuelle
+  cmu
+  sesame
+  autre
+}
+
+enum PrecisionNaissance <<nouveau>> {
+  jour
+  annee
+}
+
+enum Titre <<nouveau>> {
+  dr
+  pr
+}
+
+enum Sexe {
+  masculin
+  feminin
+}
+
+enum TypeRendezVous {
+  premiereConsultation
+  suivi
+  controle
+}
+
+enum StatutCreneau <<modifie>> {
+  libre
+  reserve
+  bloque
+  <color:#C00000>**supprime**</color>
+}
+
+enum StatutConsultation {
+  enCours
+  cloturee
+}
+
+enum CanalNotification {
+  email
+  appel
+}
+
+enum StatutNotification {
+  enAttente
+  envoyee
+  echec
+  annulee
+}
+
+legend right
+  |= Couleur |= Signification |
+  |<#D5F5D5>   | Classe ou enumeration **nouvelle** |
+  |<#FFE9C7>   | Classe ou enumeration **modifiee** |
+  | <color:#C00000>**rouge**</color> | Attribut, valeur ou association **corrige** |
+endlegend
+
+@enduml

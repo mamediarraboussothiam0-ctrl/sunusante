@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Doublons de dossiers » (administration). -->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.admin.DoublonsController" spacing="16">
+    <Label text="Doublons de dossiers" styleClass="titre"/>
+    <Label text="Dossiers créés à l'accueil malgré un homonyme (même nom, même date de naissance). Vérifiez avec le patient avant de fusionner. Rien n'est jamais supprimé."
+           styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <Bandeau fx:id="bandeau"/>
+    <VBox fx:id="liste" spacing="12">
+        <ProgressIndicator/>
+    </VBox>
+</VBox>

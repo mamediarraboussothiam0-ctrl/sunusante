@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Patients » (accueil) : champ de recherche + ListView de résultats (cellule personnalisée CellulePatient). -->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.accueil.PatientsController" spacing="16">
+    <Label text="Patients" styleClass="titre"/>
+    <HBox spacing="12">
+        <TextField fx:id="recherche" HBox.hgrow="ALWAYS" styleClass="champ-recherche"
+                   promptText="Nom et prénom, téléphone (77 123 45 67) ou numéro de dossier (SS-000123-4)"
+                   onAction="#rechercherMaintenant"/>
+        <Button text="Nouveau patient (première visite)" styleClass="bouton-primaire" maxWidth="320"
+                minWidth="-Infinity" onAction="#nouveauPatient"/>
+    </HBox>
+    <Bandeau fx:id="bandeau"/>
+    <VBox spacing="10" styleClass="carte">
+        <Label fx:id="message" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+        <ListView fx:id="resultats" styleClass="liste-patients"/>
+    </VBox>
+</VBox>

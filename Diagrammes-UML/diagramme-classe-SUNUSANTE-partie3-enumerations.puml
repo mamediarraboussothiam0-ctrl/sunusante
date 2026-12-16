@@ -1,0 +1,143 @@
+@startuml SunuSante_Partie3_Enumerations
+
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam nodesep 40
+skinparam ranksep 40
+skinparam class {
+  BackgroundColor #F1F8E9
+  BorderColor #558B2F
+  FontStyle bold
+}
+
+title <size:20>Partie 3 - Enumerations (listes de valeurs)</size>
+
+enum Sexe {
+  masculin
+  feminin
+}
+enum PrecisionNaissance {
+  jour
+  annee
+}
+enum Titre {
+  dr
+  pr
+}
+enum CouvertureType {
+  aucune
+  ipm
+  assurance
+  mutuelle
+  cmu
+  sesame
+  autre
+}
+enum StatutCompte {
+  enAttenteVerification
+  actif
+  suspendu
+  desactive
+}
+enum StatutDossier {
+  provisoire
+  valide
+}
+enum JourSemaine {
+  lundi
+  mardi
+  mercredi
+  jeudi
+  vendredi
+  samedi
+  dimanche
+}
+enum StatutCreneau {
+  libre
+  reserve
+  bloque
+  supprime
+}
+enum TypeIndisponibilite {
+  conge
+  mission
+  formation
+  maladie
+  urgence
+  autre
+}
+enum TypeRendezVous {
+  premiereConsultation
+  suivi
+  controle
+}
+enum StatutRendezVous {
+  confirme
+  arrive
+  enConsultation
+  termine
+  absent
+  annulePatient
+  reporte
+  aReprogrammer
+}
+enum StatutConsultation {
+  enCours
+  cloturee
+}
+enum TypeAntecedent {
+  medical
+  chirurgical
+  familial
+  gynecoObstetrical
+  modeDeVie
+}
+enum Severite {
+  legere
+  moderee
+  severe
+}
+enum CanalNotification {
+  email
+  appel
+}
+enum StatutNotification {
+  enAttente
+  envoyee
+  echec
+  annulee
+}
+enum TypeNotification {
+  bienvenue
+  confirmationRdv
+  reportRdv
+  annulationRdv
+  premierRappel
+  secondRappel
+  rdvAReprogrammer
+  suiviRdv
+  compteCree
+  codeReinitialisation
+}
+
+' Mise en page : 3 rangees
+Sexe -[hidden]right- PrecisionNaissance
+PrecisionNaissance -[hidden]right- Titre
+Titre -[hidden]right- CouvertureType
+CouvertureType -[hidden]right- StatutCompte
+StatutCompte -[hidden]right- StatutDossier
+Sexe -[hidden]down- JourSemaine
+JourSemaine -[hidden]right- StatutCreneau
+StatutCreneau -[hidden]right- TypeIndisponibilite
+TypeIndisponibilite -[hidden]right- TypeRendezVous
+TypeRendezVous -[hidden]right- StatutRendezVous
+StatutRendezVous -[hidden]right- StatutConsultation
+JourSemaine -[hidden]down- TypeAntecedent
+TypeAntecedent -[hidden]right- Severite
+Severite -[hidden]right- CanalNotification
+CanalNotification -[hidden]right- StatutNotification
+StatutNotification -[hidden]right- TypeNotification
+
+@enduml

@@ -1,0 +1,28 @@
+# Build
+target/
+*.class
+
+# Secrets et configuration locale : NE JAMAIS VERSIONNER
+config/application.local.properties
+config/*.local.properties
+.env
+*.env
+
+# Sauvegardes de la base (contiennent des données personnelles)
+sauvegardes/
+*.sql.gz
+dump-*.sql
+
+# Journaux
+logs/
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,52 @@
+# Données de démonstration SunuSanté
+patients=[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+rendez_vous=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+patient 5 Aminata Diop SS-000005-9
+patient 6 Moussa Fall SS-000006-7
+patient 7 Fatou Sarr SS-000007-5
+patient 8 Ousmane Ndiaye SS-000008-3
+patient 9 Khadija Ba SS-000009-1
+patient 10 Cheikh Mbaye SS-000010-9
+patient 11 Rokhaya Gueye SS-000011-7
+patient 12 Abdoulaye Sow SS-000012-5
+patient 13 Mariama Cissé SS-000013-3
+patient 14 Pape Diouf SS-000014-1
+patient 15 Ndèye Seck SS-000015-8
+patient 16 Ibrahima Kane SS-000016-6
+patient 17 Astou Faye SS-000017-4
+patient 18 Mamadou Thiaw SS-000018-2
+patient 19 Coumba Diallo SS-000019-0
+patient 20 Alioune Niang SS-000020-8
+patient 21 Bineta Sylla SS-000021-6
+patient 22 Serigne Mboup SS-000022-4
+patient 23 Awa Ndour SS-000023-2
+patient 24 Babacar Lo SS-000024-0
+rdv 2 2026-10-20T10:30 Pr Aïssatou Sy patient 5
+rdv 3 2026-10-20T10:50 Pr Aïssatou Sy patient 6
+rdv 4 2026-10-20T11:10 Pr Aïssatou Sy patient 7
+rdv 5 2026-10-20T11:30 Pr Aïssatou Sy patient 8
+rdv 6 2026-10-20T14:00 Dr Mamadou Ba patient 9
+rdv 7 2026-10-20T14:30 Dr Mamadou Ba patient 10
+rdv 8 2026-10-20T15:00 Dr Mamadou Ba patient 11
+rdv 9 2026-10-20T15:30 Dr Mamadou Ba patient 12
+rdv 10 2026-10-21T08:30 Dr Cheikh Tidiane Diallo patient 13
+rdv 11 2026-10-21T09:00 Dr Cheikh Tidiane Diallo patient 14
+rdv 12 2026-10-21T08:00 Dr Ousmane Sarr patient 15
+rdv 13 2026-10-21T08:20 Dr Ousmane Sarr patient 16
+rdv 14 2026-10-22T14:00 Pr Aïssatou Sy patient 17
+rdv 15 2026-10-22T14:20 Pr Aïssatou Sy patient 18
+rdv 16 2026-10-22T08:00 Dr Ndèye Coumba Faye patient 19
+rdv 17 2026-10-22T08:30 Dr Ndèye Coumba Faye patient 20
+rdv 18 2026-10-23T09:00 Dr Fatou Bintou Ndiaye patient 21
+rdv 19 2026-10-23T09:30 Dr Fatou Bintou Ndiaye patient 22
+arrivee rdv 2
+arrivee rdv 3
+arrivee rdv 6
+
+# Ajout du 22/10/2026 : dermatologue
+medecin=7 Dr Aliou Diagne (Dermatologie), compte a.diagne@sunusante.test, service 7 « Dermatologie »
+rendez_vous=[22, 23, 24, 25, 26, 27, 28, 29, 30] + suivi choisi par le médecin le 05/11/2026 11h00
+consultations=[7, 8, 9, 10, 11]
+
+# Ajout du 24/10/2026 : journée de démonstration du lundi 26 octobre
+rendez_vous=[32 à 43] — Dr Diallo (5), Dr Ndiaye (4), Dr Diagne (3) ; avec les 3 déjà prévus : 15 rendez-vous lundi

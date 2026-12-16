@@ -1,0 +1,67 @@
+@startuml CasUtilisation_AgentAccueil
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #2B6CB0
+skinparam usecase {
+  BackgroundColor #E1F5FE
+  BorderColor #2B6CB0
+}
+skinparam rectangle {
+  BorderColor #2B6CB0
+  FontSize 16
+  FontStyle bold
+}
+
+title Diagramme de cas d'utilisation - Agent d'accueil
+
+actor "Agent d'accueil" as AG
+
+rectangle "SUNUSANTE" {
+  usecase "Gerer les rendez-vous" as UC_RV
+  usecase "Prendre un rendez-vous" as UC_RV1
+  usecase "Deplacer un rendez-vous" as UC_RV2
+  usecase "Annuler un rendez-vous" as UC_RV3
+  usecase "Consulter les rendez-vous du jour" as UC_RJ
+  usecase "Marquer l'arrivee du patient" as UC_RJ1
+  usecase "Gerer les dossiers patients" as UC_DO
+  usecase "Rechercher un patient" as UC_DO1
+  usecase "Creer le dossier patient" as UC_DO2
+  usecase "Modifier les coordonnees" as UC_DO3
+  usecase "Valider l'identite du patient" as UC_DO4
+  usecase "Traiter les appels a passer" as UC_AP
+  usecase "Marquer le patient joint" as UC_AP1
+  usecase "Signaler une absence de reponse" as UC_AP2
+  usecase "Reprogrammer un rendez-vous" as UC_AP3
+  usecase "**S'authentifier**" as UC_AUTH
+  usecase "Reinitialiser le mot de passe oublie" as UC_MDP
+  usecase "Changer le mot de passe provisoire" as UC_MDP2
+}
+
+AG --> UC_RV
+AG --> UC_RJ
+AG --> UC_DO
+AG --> UC_AP
+
+UC_RV <.. UC_RV1 : <<extend>>
+UC_RV <.. UC_RV2 : <<extend>>
+UC_RV <.. UC_RV3 : <<extend>>
+UC_RJ <.. UC_RJ1 : <<extend>>
+UC_DO <.. UC_DO1 : <<extend>>
+UC_DO <.. UC_DO2 : <<extend>>
+UC_DO <.. UC_DO3 : <<extend>>
+UC_DO <.. UC_DO4 : <<extend>>
+UC_AP <.. UC_AP1 : <<extend>>
+UC_AP <.. UC_AP2 : <<extend>>
+UC_AP <.. UC_AP3 : <<extend>>
+
+UC_RV ....> UC_AUTH : <<include>>
+UC_RJ ....> UC_AUTH : <<include>>
+UC_DO ....> UC_AUTH : <<include>>
+UC_AP ....> UC_AUTH : <<include>>
+UC_AUTH <.. UC_MDP : <<extend>>
+UC_AUTH <.. UC_MDP2 : <<extend>>
+
+@enduml

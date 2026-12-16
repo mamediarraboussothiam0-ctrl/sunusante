@@ -1,0 +1,61 @@
+@startuml Sequence_Prendre_un_rendez_vous
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #2B6CB0
+skinparam sequence {
+  LifeLineBorderColor #2B6CB0
+  ParticipantBorderColor #2B6CB0
+  ParticipantBackgroundColor #E1F5FE
+  ActorBorderColor #2B6CB0
+  ActorBackgroundColor #E1F5FE
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+
+title Diagramme de sequence - Prendre un rendez-vous
+
+actor "Agent accueil" as A
+participant "Controleur" as C
+database "Base de donnee" as BD
+actor "Patient" as P
+
+ref over A, C : S'authentifier
+
+A -> C : selectionner un patient
+
+A -> C : choisir la specialite
+C -> BD : rechercher les medecins de la specialite
+BD --> C : renvoie la liste des medecins
+C --> A : afficher les medecins
+
+A -> C : choisir le medecin specialiste
+C -> BD : rechercher les creneaux disponible
+BD --> C : renvoie liste creneaux disponible
+C --> A : afficher les jours disponibles
+A -> C : choisir un jour
+C --> A : afficher la liste des creneaux disponible de ce jour
+
+note right of A
+  Un creneau deja pris
+  n'apparait pas dans la liste.
+end note
+
+A -> C : choisir un creneau et confirmer
+C -> BD : verifier que le creneau est toujours libre
+BD --> C : reponse
+
+alt creneau toujours libre
+  C -> BD : enregistrer le rendez-vous
+  C -> BD : passer le creneau de LIBRE a RESERVE
+  C --> A : affichage de rendez-vous creer
+  C ->> P : email de confirmation (si le patient prefere l'email)
+else creneau pris entre-temps par un autre agent
+  C --> A : « Ce creneau vient d'etre reserve. Choisissez une autre heure. »
+end
+
+
+@enduml

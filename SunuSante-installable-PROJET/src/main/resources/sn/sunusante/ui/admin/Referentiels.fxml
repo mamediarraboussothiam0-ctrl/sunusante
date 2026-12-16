@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Spécialités et services » (administration). -->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+<?import sn.sunusante.ui.composants.Champ?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.admin.ReferentielsController" spacing="16">
+    <Label text="Spécialités et services" styleClass="titre"/>
+    <Bandeau fx:id="bandeau"/>
+
+    <VBox spacing="10" styleClass="carte">
+        <Label text="Spécialités" styleClass="titre-carte"/>
+        <VBox fx:id="specialites" spacing="6"/>
+        <GridPane hgap="16" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.3"/>
+                <ColumnConstraints percentWidth="33.3"/>
+                <ColumnConstraints percentWidth="33.3"/>
+            </columnConstraints>
+            <Champ libelle="Libellé" GridPane.columnIndex="0"><TextField fx:id="libelle"/></Champ>
+            <Champ libelle="Description" GridPane.columnIndex="1">
+                <TextField fx:id="description" promptText="En mots simples pour le patient"/>
+            </Champ>
+            <Champ libelle="Mots-clés (recherche)" GridPane.columnIndex="2">
+                <TextField fx:id="motsCles" promptText="Symptômes courants, séparés par des espaces"/>
+            </Champ>
+        </GridPane>
+        <CheckBox fx:id="sensible" text="Spécialité sensible"/>
+        <Button minWidth="-Infinity" text="Ajouter la spécialité" styleClass="bouton-secondaire" maxWidth="260" onAction="#creerSpecialite"/>
+    </VBox>
+
+    <VBox spacing="10" styleClass="carte">
+        <Label text="Services (lieux de consultation)" styleClass="titre-carte"/>
+        <VBox fx:id="services" spacing="6"/>
+        <GridPane hgap="16" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.3"/>
+                <ColumnConstraints percentWidth="33.3"/>
+                <ColumnConstraints percentWidth="33.3"/>
+            </columnConstraints>
+            <Champ libelle="Établissement" GridPane.columnIndex="0"><ComboBox fx:id="etablissement"/></Champ>
+            <Champ libelle="Nom du service" GridPane.columnIndex="1"><TextField fx:id="nomService"/></Champ>
+            <Champ libelle="Localisation" GridPane.columnIndex="2">
+                <TextField fx:id="localisation" promptText="Bâtiment, étage, porte (affiché au patient)"/>
+            </Champ>
+        </GridPane>
+        <Button minWidth="-Infinity" text="Ajouter le service" styleClass="bouton-secondaire" maxWidth="260" onAction="#creerService"/>
+    </VBox>
+</VBox>

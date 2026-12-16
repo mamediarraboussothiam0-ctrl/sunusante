@@ -1,0 +1,199 @@
+/* =====================================================================
+   SunuSanté — thème (surcharge d'AtlantaFX Primer Light)
+   Vert santé #0F7B5F · accent jaune doux #F2B705 · alerte #C62828
+   ===================================================================== */
+.root {
+    -sunu-vert: #0F7B5F;
+    -sunu-vert-fonce: #0A5A45;
+    -sunu-vert-clair: #E6F4EF;
+    -sunu-jaune: #F2B705;
+    -sunu-jaune-clair: #FFF6D6;
+    -sunu-rouge: #C62828;
+    -sunu-rouge-clair: #FDECEA;
+    -sunu-bleu-clair: #E8F1FB;
+    -sunu-fond: #F4F6F5;
+    -sunu-texte: #1F2A27;
+    -sunu-texte-discret: #5B6B66;
+
+    /* Couleurs d'accent d'AtlantaFX → vert */
+    -color-accent-fg: -sunu-vert;
+    -color-accent-emphasis: -sunu-vert;
+    -color-accent-muted: #8CCBB6;
+    -color-accent-subtle: -sunu-vert-clair;
+
+    -fx-font-size: 14px;
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+    -fx-text-fill: -sunu-texte;
+}
+
+.fond, .espace > .scroll-pane, .page { -fx-background-color: -sunu-fond; }
+.sans-bordure, .sans-bordure > .viewport { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+
+/* ---------- Typographie ---------- */
+.titre        { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -sunu-texte; }
+.sous-titre   { -fx-font-size: 15px; -fx-text-fill: -sunu-texte-discret; }
+.discret      { -fx-font-size: 13px; -fx-text-fill: -sunu-texte-discret; }
+.libelle      { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -sunu-texte; }
+.valeur       { -fx-font-size: 15px; }
+.etape        { -fx-font-size: 13px; -fx-text-fill: -sunu-vert; -fx-font-weight: bold; }
+.icone        { -fx-icon-color: -sunu-vert; }
+
+/* ---------- Boutons ---------- */
+.bouton-primaire {
+    -fx-background-color: -sunu-vert; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;
+    -fx-background-radius: 8; -fx-padding: 11 20; -fx-cursor: hand;
+}
+.bouton-primaire:hover   { -fx-background-color: -sunu-vert-fonce; }
+.bouton-primaire:disabled { -fx-opacity: 0.55; }
+.bouton-secondaire {
+    -fx-background-color: white; -fx-border-color: -sunu-vert; -fx-border-radius: 8; -fx-background-radius: 8;
+    -fx-text-fill: -sunu-vert; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand;
+}
+.bouton-secondaire:hover { -fx-background-color: -sunu-vert-clair; }
+.bouton-lien {
+    -fx-background-color: transparent; -fx-text-fill: -sunu-vert; -fx-padding: 2 0; -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+.bouton-lien:hover { -fx-underline: true; }
+
+/* ---------- Champs ---------- */
+.text-field, .password-field, .combo-box, .date-picker { -fx-font-size: 15px; }
+.text-field, .password-field { -fx-padding: 9 12; }
+.text-field:invalide, .password-field:invalide, .combo-box:invalide, .date-picker:invalide {
+    -fx-border-color: -sunu-rouge; -fx-border-radius: 6;
+}
+.erreur-champ { -fx-text-fill: -sunu-rouge; -fx-font-size: 13px; }
+.indicatif {
+    -fx-background-color: -sunu-vert-clair; -fx-text-fill: -sunu-vert-fonce; -fx-font-weight: bold;
+    -fx-padding: 9 12; -fx-background-radius: 6;
+}
+.champ-code {
+    -fx-font-size: 30px; -fx-font-family: "Consolas", monospace; -fx-alignment: center;
+    -fx-padding: 12; -fx-max-width: 260;
+}
+.choix-segmente .toggle-button { -fx-font-size: 15px; -fx-padding: 9 12; }
+.choix-segmente .toggle-button:selected { -fx-background-color: -sunu-vert; -fx-text-fill: white; }
+.check-box { -fx-font-size: 13px; }
+
+.segment       { -fx-background-color: #E3E8E6; -fx-background-radius: 4; }
+.segment-vert  { -fx-background-color: -sunu-vert; }
+.segment-jaune { -fx-background-color: -sunu-jaune; }
+.segment-rouge { -fx-background-color: -sunu-rouge; }
+
+/* ---------- Bandeaux ---------- */
+.bandeau         { -fx-padding: 10 14; -fx-background-radius: 8; -fx-font-size: 14px; }
+.bandeau-erreur  { -fx-background-color: -sunu-rouge-clair; -fx-border-color: -sunu-rouge; -fx-border-radius: 8; }
+.bandeau-succes  { -fx-background-color: -sunu-vert-clair; -fx-border-color: -sunu-vert; -fx-border-radius: 8; }
+.bandeau-info    { -fx-background-color: -sunu-bleu-clair; -fx-border-color: #3B7DD8; -fx-border-radius: 8; }
+
+/* ---------- Écrans d'accès ---------- */
+.ecran-auth { -fx-background-color: white; }
+.panneau-marque {
+    -fx-background-color: linear-gradient(to bottom right, #0F7B5F, #0A4F3D);
+    -fx-padding: 48 40;
+}
+.panneau-marque .label { -fx-text-fill: white; }
+.panneau-marque .icone { -fx-icon-color: -sunu-jaune; }
+.logo-grand  { -fx-font-size: 38px; -fx-font-weight: bold; }
+.accroche    { -fx-font-size: 20px; }
+.point-marque .label { -fx-font-size: 15px; }
+.pied-marque { -fx-font-size: 12px; -fx-opacity: 0.8; }
+.formulaire-auth { -fx-padding: 8 0; }
+
+/* ---------- Espaces connectés ---------- */
+.barre-laterale {
+    -fx-background-color: white; -fx-border-color: transparent #E1E6E4 transparent transparent;
+    -fx-padding: 24 14;
+}
+.logo       { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert; -fx-padding: 0 8; }
+.role-espace { -fx-font-size: 12px; -fx-text-fill: -sunu-texte-discret; -fx-padding: 0 8 18 8; }
+.entree-menu, .bouton-menu {
+    -fx-background-color: transparent; -fx-font-size: 15px; -fx-padding: 10 12; -fx-graphic-text-gap: 12;
+    -fx-background-radius: 8; -fx-cursor: hand; -fx-text-fill: -sunu-texte;
+}
+.entree-menu:hover, .bouton-menu:hover { -fx-background-color: -sunu-fond; }
+.entree-menu:selected { -fx-background-color: -sunu-vert-clair; -fx-text-fill: -sunu-vert-fonce; -fx-font-weight: bold; }
+.nom-utilisateur { -fx-font-weight: bold; -fx-padding: 0 8; }
+.page { -fx-padding: 32 40; -fx-spacing: 20; }
+
+.carte {
+    -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20 22;
+    -fx-effect: dropshadow(gaussian, rgba(15, 60, 45, 0.08), 12, 0, 0, 2);
+}
+.titre-carte { -fx-font-size: 16px; -fx-font-weight: bold; }
+.numero-dossier {
+    -fx-font-size: 28px; -fx-font-weight: bold; -fx-font-family: "Consolas", monospace; -fx-text-fill: -sunu-vert-fonce;
+}
+
+.pastille { -fx-padding: 3 10; -fx-background-radius: 20; -fx-font-size: 12px; -fx-font-weight: bold; }
+.pastille-succes    { -fx-background-color: -sunu-vert-clair; -fx-text-fill: -sunu-vert-fonce; }
+.pastille-attention { -fx-background-color: -sunu-jaune-clair; -fx-text-fill: #7A5A00; }
+.pastille-danger    { -fx-background-color: -sunu-rouge-clair; -fx-text-fill: -sunu-rouge; }
+.pastille-info      { -fx-background-color: -sunu-bleu-clair; -fx-text-fill: #1F5AA6; }
+
+.pastille-neutre    { -fx-background-color: #ECEFEE; -fx-text-fill: #4A5652; }
+
+/* ---------- Listes ---------- */
+.ligne-liste { -fx-padding: 10 4; -fx-border-color: transparent transparent #EEF1F0 transparent; }
+.ligne-liste.inactive { -fx-opacity: 0.6; }
+.ligne-reserve { -fx-background-color: #F2F7FD; }
+.compteur { -fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+
+/* ---------- Agenda ---------- */
+.titre-periode { -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 0 0 0 10; }
+.choix-segmente .toggle-button { -fx-background-radius: 0; }
+.entete-jour { -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 4 2; }
+.entete-jour.aujourdhui { -fx-text-fill: -sunu-vert; }
+.colonne-jour { -fx-padding: 6; -fx-background-color: white; -fx-background-radius: 10; }
+.tuile { -fx-padding: 6 8; -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-width: 0 0 0 4; }
+.tuile.cliquable, .cellule-mois.cliquable { -fx-cursor: hand; }
+.tuile-heure { -fx-font-weight: bold; -fx-font-size: 13px; }
+.tuile-detail { -fx-font-size: 12px; }
+.tuile-libre   { -fx-background-color: -sunu-vert-clair; -fx-border-color: -sunu-vert; }
+.tuile-reserve { -fx-background-color: -sunu-bleu-clair; -fx-border-color: #3B7DD8; }
+.tuile-bloque  { -fx-background-color: #F0F2F1; -fx-border-color: #9AA5A1; }
+.tuile-bloque .tuile-detail, .tuile-bloque .tuile-heure { -fx-text-fill: #6B7773; }
+.tuile:hover { -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 6, 0, 0, 1); }
+.cellule-mois {
+    -fx-background-color: white; -fx-background-radius: 8; -fx-padding: 6 8; -fx-min-height: 62;
+}
+.nb-rdv { -fx-font-weight: bold; -fx-text-fill: #1F5AA6; -fx-font-size: 13px; }
+.cellule-mois.hors-mois { -fx-opacity: 0.45; }
+.cellule-mois.aujourdhui { -fx-border-color: -sunu-vert; -fx-border-radius: 8; -fx-border-width: 2; }
+.cellule-mois.avec-rdv { -fx-background-color: #F2F7FD; }
+.cellule-mois:hover { -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 6, 0, 0, 1); }
+.numero-jour { -fx-font-weight: bold; }
+
+/* ---------- Réservation patient ---------- */
+.champ-recherche { -fx-font-size: 16px; -fx-padding: 12 14; }
+.tuile-choix { -fx-cursor: hand; }
+.tuile-choix:hover { -fx-effect: dropshadow(gaussian, rgba(15, 123, 95, 0.35), 14, 0, 0, 2); }
+.valeur-forte { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+.bouton-jour, .bouton-heure {
+    -fx-background-color: white; -fx-border-color: #CFD8D5; -fx-border-radius: 8; -fx-background-radius: 8;
+    -fx-font-size: 14px; -fx-cursor: hand; -fx-text-alignment: center;
+}
+.bouton-jour  { -fx-padding: 8 14; -fx-min-width: 110; }
+.bouton-heure { -fx-padding: 10 18; -fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 90; }
+.bouton-jour:hover, .bouton-heure:hover { -fx-border-color: -sunu-vert; }
+.bouton-jour:selected, .bouton-heure:selected {
+    -fx-background-color: -sunu-vert; -fx-border-color: -sunu-vert; -fx-text-fill: white;
+}
+.recapitulatif { -fx-border-color: -sunu-vert; -fx-border-radius: 12; -fx-border-width: 0 0 0 5; }
+.consigne {
+    -fx-background-color: -sunu-jaune-clair; -fx-padding: 10 14; -fx-background-radius: 8; -fx-text-fill: #5C4600;
+}
+.carte-succes { -fx-border-color: -sunu-vert; -fx-border-radius: 12; -fx-border-width: 2; }
+.titre-succes { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+.carte-alerte { -fx-border-color: #E08A00; -fx-border-radius: 12; -fx-border-width: 0 0 0 5; -fx-background-color: #FFFBF2; }
+.bloc-date {
+    -fx-background-color: -sunu-vert-clair; -fx-background-radius: 10; -fx-padding: 10 14; -fx-min-width: 86;
+}
+.date-jour  { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+.date-mois  { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: -sunu-vert-fonce; }
+.date-heure { -fx-font-size: 14px; -fx-font-weight: bold; }
+.lien-danger { -fx-text-fill: -sunu-rouge; }
+
+.ligne-notification { -fx-padding: 8 0; -fx-border-color: transparent transparent #EEF1F0 transparent; }
+.titre-notification { -fx-font-weight: bold; }
+.titre-notification.non-lue { -fx-text-fill: -sunu-vert-fonce; }

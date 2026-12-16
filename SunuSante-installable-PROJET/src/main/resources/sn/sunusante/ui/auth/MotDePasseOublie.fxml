@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Mot de passe oublié » (MVC) : étape 1 = email, étape 2 (masquée au départ) = code + nouveau mot de passe. -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+<?import sn.sunusante.ui.composants.Champ?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.auth.MotDePasseOublieController" styleClass="ecran-auth">
+    <fx:include source="PanneauMarque.fxml"/>
+    <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="sans-bordure" HBox.hgrow="ALWAYS">
+        <StackPane>
+            <padding><Insets topRightBottomLeft="32"/></padding>
+            <VBox spacing="14" maxWidth="440" styleClass="formulaire-auth">
+                <Button text="← Retour à la connexion" styleClass="bouton-lien" onAction="#retour"/>
+                <Label text="Mot de passe oublié" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+                <Label text="Indiquez l'adresse email de votre compte : vous recevrez un code pour choisir un nouveau mot de passe."
+                       wrapText="true" minHeight="-Infinity"/>
+                <Bandeau fx:id="bandeau"/>
+                <Champ libelle="Adresse email">
+                    <TextField fx:id="email" promptText="prenom.nom@gmail.com"/>
+                </Champ>
+                <Button minWidth="-Infinity" fx:id="envoyer" text="Recevoir un code" styleClass="bouton-primaire" defaultButton="true"
+                        maxWidth="Infinity" onAction="#recevoirCode"/>
+
+                <VBox fx:id="etapeCode" spacing="12" visible="false" managed="false">
+                    <Champ libelle="Code reçu par email">
+                        <TextField fx:id="code" promptText="Code à 6 chiffres"/>
+                    </Champ>
+                    <Champ fx:id="champMotDePasse" libelle="Nouveau mot de passe" aide="Au moins 10 caractères.">
+                        <PasswordField fx:id="nouveau"/>
+                    </Champ>
+                    <Champ libelle="Confirmez le mot de passe">
+                        <PasswordField fx:id="confirmation"/>
+                    </Champ>
+                    <Button minWidth="-Infinity" fx:id="changer" text="Changer le mot de passe" styleClass="bouton-primaire"
+                            maxWidth="Infinity" onAction="#changer"/>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</HBox>

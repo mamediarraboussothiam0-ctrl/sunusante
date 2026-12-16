@@ -1,0 +1,57 @@
+@startuml Sequence_S_authentifier
+
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam monochrome false
+skinparam ArrowColor #000000
+skinparam sequence {
+  LifeLineBorderColor #000000
+  ParticipantBorderColor #000000
+  ParticipantBackgroundColor #FFFFFF
+  ActorBorderColor #000000
+  ActorBackgroundColor #FFFFFF
+  GroupBorderColor #000000
+  GroupBackgroundColor #FFFFFF
+  ReferenceBorderColor #000000
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+
+title Diagramme de sequence - S'authentifier
+
+actor "Utilisateur" as U
+participant "Controleur" as C
+database "Base de donnee" as BD
+
+U -> C : demandeAuthentification()
+C --> U : demandeDeParametreAuth()
+
+loop 1..5 (tant que les identifiants sont incorrects)
+  U -> C : fournirParametre(<color:#2E7D32><b>email, motDePasse</b></color>)
+  C -> BD : demandeVerification(email)
+  BD --> C : reponse requete
+  C -[#2E7D32,bold]> C : <color:#2E7D32><b>comparer le mot de passe</b></color>
+
+  alt si email existe et mot de passe correct
+    C --> U : affiche espace de son role
+  else #C8E6C9 <color:#2E7D32><b>mot de passe provisoire (premier acces)</b></color>
+    C -[#2E7D32,bold]-> U : <color:#2E7D32><b>demander de choisir son propre mot de passe</b></color>
+  else email ou mot de passe incorrect
+    C -[#2E7D32,bold]> BD : <color:#2E7D32><b>enregistrer l'echec</b></color>
+    C --> U : identifiants incorrects <color:#2E7D32><b>(il reste N essais)</b></color>
+  end
+end
+
+opt #C8E6C9 <color:#2E7D32><b>apres 5 echecs</b></color>
+  C -[#2E7D32,bold]-> U : <color:#2E7D32><b>connexion bloquee pendant 5 minutes</b></color>
+end
+
+legend bottom
+  NOIR : travail des collegues
+  <color:#2E7D32><b>VERT</b></color> : ajouts (suggestions)
+endlegend
+
+@enduml

@@ -1,0 +1,140 @@
+@startuml SunuSante_Partie1_Utilisateurs_Agenda
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 90
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 13
+skinparam ArrowColor #37474F
+skinparam ArrowThickness 1.3
+skinparam class {
+  BorderColor #37474F
+  FontStyle bold
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+hide empty members
+
+title <size:20>Partie 1 - Utilisateurs, organisation et agenda du medecin</size>
+
+abstract class Utilisateur #E3F2FD {
+  - idUtilisateur : int
+  - nom : String
+  - prenom : String
+  - email : String
+  - telephone : String
+  - motDePasseHache : String
+  - statut : StatutCompte
+  - tentativesEchouees : int
+  - verrouilleJusqua : DateHeure
+  - dateCreation : Date
+  + seConnecter() : boolean
+  + seDeconnecter() : void
+}
+class AgentAccueil #E3F2FD {
+  + creerDossier() : void
+  + enregistrerRendezVous() : void
+}
+class Medecin #E3F2FD {
+  - titre : Titre
+  - numeroOrdre : String
+  - dureeConsultation : int
+  - actif : boolean
+  + gererDisponibilite() : void
+  + realiserConsultation() : void
+}
+class SuperAdministrateur #E3F2FD {
+  + gererComptes() : void
+  + gererParametres() : void
+  + creerAdministrateur() : void
+  + deleguer(admin) : void
+  + retirerDelegation(admin) : void
+}
+class Administrateur #E3F2FD {
+  - delegationActive : boolean
+}
+
+class Specialite #F3E5F5 {
+  - idSpecialite : int
+  - libelle : String
+  - description : String
+  - motsCles : String
+  - sensible : boolean
+  - active : boolean
+}
+class Service #F3E5F5 {
+  - idService : int
+  - nom : String
+  - localisation : String
+  - telephone : String
+  - actif : boolean
+}
+
+class PlageDisponibilite #E8F5E9 {
+  - idPlage : int
+  - jour : JourSemaine
+  - heureDebut : Heure
+  - heureFin : Heure
+  - dureeMinutes : int
+  - valideDu : Date
+  - valideAu : Date
+  - active : boolean
+  + desactiver() : void
+}
+class Indisponibilite #E8F5E9 {
+  - idIndisponibilite : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - type : TypeIndisponibilite
+  - motif : String
+}
+class Creneau #E8F5E9 {
+  - idCreneau : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - statut : StatutCreneau
+  - motifBlocage : String
+  + estLibre() : boolean
+}
+
+' Heritage
+Utilisateur <|-down- AgentAccueil
+Utilisateur <|-down- Medecin
+Utilisateur <|-down- SuperAdministrateur
+SuperAdministrateur <|-down- Administrateur
+
+' Administration
+SuperAdministrateur "1..1" -up- "0..*" Utilisateur : est responsable de
+SuperAdministrateur "1..1" -down- "0..*" Administrateur : delegue a
+SuperAdministrateur "1..1" -right- "0..*" Specialite : gere
+
+' Medecin
+Medecin "0..*" -right- "1..1" Specialite : exerce
+Medecin "0..*" -left- "1..1" Service : rattache a
+Medecin "1..1" -down- "0..*" PlageDisponibilite : definit
+Medecin "1..1" -down- "0..*" Indisponibilite : declare
+Medecin "1..1" -down- "0..*" Creneau : propose
+
+' Agenda
+PlageDisponibilite "0..1" -down- "0..*" Creneau : genere
+Indisponibilite "0..1" -down- "0..*" Creneau : bloque
+Service "1..1" -down- "0..*" PlageDisponibilite : accueille
+Service "1..1" -down- "0..*" Creneau : accueille
+
+note bottom of Creneau
+  Un creneau exceptionnel
+  n'a pas de plage (0..1).
+end note
+note right of Administrateur
+  deleguer(), retirerDelegation() et
+  creerAdministrateur() sont reservees
+  au super administrateur.
+end note
+
+@enduml

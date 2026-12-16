@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Panneau de marque des écrans d'accès, inclus par <fx:include source="PanneauMarque.fxml"/>. -->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="28" prefWidth="420" minWidth="360" styleClass="panneau-marque">
+    <Label text="SunuSanté" styleClass="logo-grand"/>
+    <Label text="Le parcours du patient, de l'accueil à la consultation de suivi." styleClass="accroche" wrapText="true"/>
+    <VBox spacing="18">
+        <HBox spacing="14" alignment="CENTER_LEFT" styleClass="point-marque">
+            <FontIcon iconLiteral="mdal-folder_shared" iconSize="22" styleClass="icone"/>
+            <Label text="Accueil : dossier créé à la première visite, rendez-vous en quelques clics" wrapText="true"/>
+        </HBox>
+        <HBox spacing="14" alignment="CENTER_LEFT" styleClass="point-marque">
+            <FontIcon iconLiteral="mdal-event_available" iconSize="22" styleClass="icone"/>
+            <Label text="Médecins : agenda, consultation et rendez-vous de suivi" wrapText="true"/>
+        </HBox>
+        <HBox spacing="14" alignment="CENTER_LEFT" styleClass="point-marque">
+            <FontIcon iconLiteral="mdmz-notifications_active" iconSize="22" styleClass="icone"/>
+            <Label text="Patients prévenus par email, SMS ou appel de l'accueil" wrapText="true"/>
+        </HBox>
+        <HBox spacing="14" alignment="CENTER_LEFT" styleClass="point-marque">
+            <FontIcon iconLiteral="mdmz-security" iconSize="22" styleClass="icone"/>
+            <Label text="Accès personnel, actions tracées, secret médical respecté" wrapText="true"/>
+        </HBox>
+    </VBox>
+    <Region VBox.vgrow="ALWAYS"/>
+    <Label text="Hôpitaux de Thiès · Sénégal" styleClass="pied-marque"/>
+</VBox>

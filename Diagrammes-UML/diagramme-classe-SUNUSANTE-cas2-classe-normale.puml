@@ -1,0 +1,325 @@
+@startuml SunuSante_Cas2_ClasseNormale
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam nodesep 90
+skinparam ranksep 100
+skinparam ArrowFontSize 13
+skinparam ArrowFontStyle bold
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam class {
+  BackgroundColor #F5FAFF
+  BorderColor #2B6CB0
+  ArrowColor #2B6CB0
+  HeaderBackgroundColor #D6E9FA
+  FontStyle bold
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #9E9E9E
+}
+
+title Diagramme de classes - SunuSante - Cas 2 : Delegation, classe normale
+
+' ===================== Utilisateurs =====================
+abstract class Utilisateur {
+  - idUtilisateur : int
+  - nom : String
+  - prenom : String
+  - email : String
+  - telephone : String
+  - motDePasseHache : String
+  - statut : StatutCompte
+  - dateCreation : Date
+  + seConnecter() : boolean
+  + seDeconnecter() : void
+}
+
+class AgentAccueil {
+  + creerDossier() : void
+  + enregistrerRendezVous() : void
+}
+
+class Medecin {
+  - titre : String
+  - numeroOrdre : String
+  - dureeConsultation : int
+  + gererDisponibilite() : void
+  + realiserConsultation() : void
+}
+
+class Administrateur {
+  + gererComptes() : void
+  + gererParametres() : void
+}
+
+class SuperAdministrateur {
+  + creerAdministrateur() : void
+  + deleguer() : void
+  + retirerDelegation() : void
+}
+
+class Delegation {
+  - idDelegation : int
+  - droits : DroitAdmin [1..*]
+  - dateDebut : Date
+  - dateFin : Date
+  - active : boolean
+}
+
+' ===================== Organisation =====================
+class Specialite {
+  - idSpecialite : int
+  - libelle : String
+  - description : String
+  - sensible : boolean
+  - active : boolean
+}
+
+class Service {
+  - idService : int
+  - nom : String
+  - localisation : String
+  - telephone : String
+}
+
+class Etablissement {
+  - idEtablissement : int
+  - nom : String
+  - adresse : String
+}
+
+' ===================== Disponibilites =====================
+class PlageDisponibilite {
+  - idPlage : int
+  - jour : JourSemaine
+  - heureDebut : Heure
+  - heureFin : Heure
+  - dureeMinutes : int
+  - active : boolean
+  + desactiver() : void
+}
+
+class Indisponibilite {
+  - idIndisponibilite : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - type : TypeIndisponibilite
+  - motif : String
+}
+
+class Creneau {
+  - idCreneau : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - statut : StatutCreneau
+  + estLibre() : boolean
+}
+
+' ===================== Patient et rendez-vous =====================
+class Patient {
+  - idPatient : int
+  - nom : String
+  - prenom : String
+  - dateNaissance : Date
+  - sexe : Sexe
+  - telephone : String
+  - email : String
+  - preferenceContact : PrefContact
+  - adresse : String
+  - commune : String
+}
+
+class DossierPatient {
+  - idDossier : int
+  - numeroDossier : String
+  - statut : StatutDossier
+  - dateCreation : Date
+  + ouvrirDossier() : void
+}
+
+class RendezVous {
+  - idRDV : int
+  - reference : String
+  - type : TypeRendezVous
+  - statut : StatutRendezVous
+  - dateCreation : Date
+  + enregistrer() : void
+  + reporter() : void
+  + annuler() : void
+}
+
+class Consultation {
+  - idConsultation : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - motif : String
+  - diagnostic : String
+  - traitement : String
+  - recommandation : String
+  - suiviNecessaire : boolean
+  - statut : StatutConsultation
+  + cloturer() : void
+}
+
+class Prescription {
+  - idPrescription : int
+  - medicament : String
+  - posologie : String
+  - duree : String
+}
+
+class Notification {
+  - idNotification : int
+  - canal : CanalNotification
+  - type : TypeNotification
+  - sujet : String
+  - statut : StatutNotification
+  - dateEnvoi : DateHeure
+}
+
+' ===================== Heritage =====================
+Utilisateur <|-down- AgentAccueil
+Utilisateur <|-down- Medecin
+Utilisateur <|-down- Administrateur
+Administrateur <|-down- SuperAdministrateur
+
+' ===================== Associations =====================
+Administrateur "0..*" -up- "0..*" Utilisateur : gere >
+Administrateur "1..*" -- "0..*" Specialite : gere >
+SuperAdministrateur "1..1" -- "0..*" Delegation : accorde >
+Delegation "0..*" -- "1..1" Administrateur : est recue par >
+
+Medecin "0..*" -right- "1..1" Specialite : exerce >
+Medecin "0..*" -right- "1..1" Service : rattache a >
+Service "0..*" -down- "1..1" Etablissement : appartient a >
+
+Medecin "1..1" -down- "0..*" PlageDisponibilite : definit >
+Medecin "1..1" -down- "0..*" Indisponibilite : declare >
+Medecin "1..1" -down- "0..*" Creneau : propose >
+PlageDisponibilite "0..1" -right- "0..*" Creneau : genere >
+
+AgentAccueil "1..1" -down- "0..*" DossierPatient : ouvre >
+AgentAccueil "1..1" -down- "0..*" RendezVous : enregistre >
+
+Patient "1..1" *-right- "1..1" DossierPatient : possede >
+DossierPatient "1..1" -right- "0..*" RendezVous : concerne >
+RendezVous "0..*" -right- "1..1" Creneau : occupe >
+
+RendezVous "1..1" -down- "0..1" Consultation : donne lieu a >
+Consultation "0..1" -- "0..*" RendezVous : programme (suivi) >
+Consultation "1..1" *-right- "0..*" Prescription : prescrit >
+
+RendezVous "0..1" -down- "0..*" Notification : previent >
+Utilisateur "0..1" -- "0..*" Notification : recoit >
+
+' ===================== Enumerations =====================
+package "Enumerations" {
+  enum Sexe {
+    masculin
+    feminin
+  }
+  enum PrefContact {
+    appelTelephonique
+    email
+  }
+  enum StatutDossier {
+    provisoire
+    valide
+    fusionne
+  }
+  enum StatutCompte {
+    enAttenteVerification
+    actif
+    suspendu
+    desactive
+  }
+  enum StatutConsultation {
+    enCours
+    cloturee
+  }
+  enum JourSemaine {
+    lundi
+    mardi
+    mercredi
+    jeudi
+    vendredi
+    samedi
+    dimanche
+  }
+  enum TypeRendezVous {
+    premiereConsultation
+    suivi
+    controle
+  }
+  enum StatutRendezVous {
+    confirme
+    arrive
+    enConsultation
+    termine
+    absent
+    annulePatient
+    annuleHopital
+    reporte
+    aReprogrammer
+  }
+  enum StatutCreneau {
+    libre
+    reserve
+    bloque
+  }
+  enum TypeIndisponibilite {
+    conge
+    mission
+    formation
+    maladie
+    urgence
+    autre
+  }
+  enum CanalNotification {
+    email
+    appel
+  }
+  enum StatutNotification {
+    enAttente
+    envoyee
+    echec
+    annulee
+  }
+  enum DroitAdmin {
+    gererComptes
+    gererSpecialites
+    gererParametres
+    traiterDoublons
+    consulterAudit
+  }
+  enum TypeNotification {
+    confirmationRdv
+    reportRdv
+    annulationRdv
+    rappel
+    suiviRdv
+    compteCree
+    codeReinitialisation
+  }
+}
+
+' Mise en page des enumerations (liens invisibles)
+Consultation -[hidden]down- Sexe
+Sexe -[hidden]right- StatutCompte
+StatutCompte -[hidden]right- TypeRendezVous
+TypeRendezVous -[hidden]right- StatutCreneau
+StatutCreneau -[hidden]right- CanalNotification
+Sexe -[hidden]down- PrefContact
+PrefContact -[hidden]down- StatutDossier
+StatutDossier -[hidden]down- DroitAdmin
+StatutCompte -[hidden]down- StatutConsultation
+StatutConsultation -[hidden]down- JourSemaine
+TypeRendezVous -[hidden]down- StatutRendezVous
+StatutCreneau -[hidden]down- TypeIndisponibilite
+CanalNotification -[hidden]down- StatutNotification
+StatutNotification -[hidden]down- TypeNotification
+
+@enduml

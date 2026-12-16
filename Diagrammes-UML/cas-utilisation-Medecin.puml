@@ -1,0 +1,74 @@
+@startuml CasUtilisation_Medecin
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #2B6CB0
+skinparam usecase {
+  BackgroundColor #E1F5FE
+  BorderColor #2B6CB0
+}
+skinparam rectangle {
+  BorderColor #2B6CB0
+  FontSize 16
+  FontStyle bold
+}
+
+title Diagramme de cas d'utilisation - Medecin
+
+actor "Medecin" as MED
+
+rectangle "SUNUSANTE" {
+  usecase "Consulter les rendez-vous du jour" as UC_RJ
+  usecase "Marquer l'arrivee du patient" as UC_RJ1
+  usecase "Marquer le patient absent" as UC_RJ2
+  usecase "Realiser une consultation" as UC_CO
+  usecase "Rediger une ordonnance" as UC_CO1
+  usecase "Fixer le rendez-vous de suivi" as UC_CO2
+  usecase "Cloturer la consultation" as UC_CO3
+  usecase "Consulter l'agenda" as UC_AGD
+  usecase "Gerer les disponibilites" as UC_DI
+  usecase "Ajouter une plage" as UC_DI1
+  usecase "Desactiver une plage" as UC_DI4
+  usecase "Declarer une absence" as UC_DI2
+  usecase "Ouvrir un creneau" as UC_DI3
+  usecase "Gerer les dossiers patients" as UC_DO
+  usecase "Ouvrir le dossier" as UC_DO1
+  usecase "Saisir un antecedent" as UC_DO2
+  usecase "Saisir une allergie" as UC_DO3
+  usecase "Valider l'identite du patient" as UC_DO4
+  usecase "**S'authentifier**" as UC_AUTH
+  usecase "Reinitialiser le mot de passe oublie" as UC_MDP
+  usecase "Changer le mot de passe provisoire" as UC_MDP2
+}
+
+MED --> UC_RJ
+MED --> UC_CO
+MED --> UC_AGD
+MED --> UC_DI
+MED --> UC_DO
+
+UC_RJ <.. UC_RJ1 : <<extend>>
+UC_RJ <.. UC_RJ2 : <<extend>>
+UC_CO <.. UC_CO1 : <<extend>>
+UC_CO <.. UC_CO2 : <<extend>>
+UC_CO <.. UC_CO3 : <<extend>>
+UC_DI <.. UC_DI1 : <<extend>>
+UC_DI <.. UC_DI4 : <<extend>>
+UC_DI <.. UC_DI2 : <<extend>>
+UC_DI <.. UC_DI3 : <<extend>>
+UC_DO <.. UC_DO1 : <<extend>>
+UC_DO <.. UC_DO2 : <<extend>>
+UC_DO <.. UC_DO3 : <<extend>>
+UC_DO <.. UC_DO4 : <<extend>>
+
+UC_RJ ....> UC_AUTH : <<include>>
+UC_CO ....> UC_AUTH : <<include>>
+UC_AGD ....> UC_AUTH : <<include>>
+UC_DI ....> UC_AUTH : <<include>>
+UC_DO ....> UC_AUTH : <<include>>
+UC_AUTH <.. UC_MDP : <<extend>>
+UC_AUTH <.. UC_MDP2 : <<extend>>
+
+@enduml

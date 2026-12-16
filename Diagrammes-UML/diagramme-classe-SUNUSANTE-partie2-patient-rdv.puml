@@ -1,0 +1,151 @@
+@startuml SunuSante_Partie2_Patient_RendezVous
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 90
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 13
+skinparam ArrowColor #37474F
+skinparam ArrowThickness 1.3
+skinparam class {
+  BorderColor #37474F
+  FontStyle bold
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+hide empty members
+
+title <size:20>Partie 2 - Patient, rendez-vous, consultation et notifications</size>
+
+' Classes deja detaillees dans la partie 1 (affichees sans attributs)
+abstract class Utilisateur #E3F2FD
+class AgentAccueil #E3F2FD
+class Medecin #E3F2FD
+class Creneau #E8F5E9
+
+class Patient #FFF3E0 {
+  - idPatient : int
+  - nom : String
+  - prenom : String
+  - dateNaissance : Date
+  - precisionNaissance : PrecisionNaissance
+  - nin : String {unique}
+  - sexe : Sexe
+  - telephone : String
+  - email : String
+  - preferenceContact : CanalNotification
+  - adresse : String
+  - commune : String
+  - contactUrgenceNom : String
+  - contactUrgenceTel : String
+  - couverture : CouvertureType
+  - couvertureOrganisme : String
+}
+class DossierPatient #FFF3E0 {
+  - idDossier : int
+  - numeroDossier : String
+  - statut : StatutDossier
+  - identiteVerifieeLe : DateHeure
+  - dateCreation : Date
+  + valider() : void
+}
+class Antecedent #FFF3E0 {
+  - idAntecedent : int
+  - type : TypeAntecedent
+  - libelle : String
+  - details : String
+  - annee : int
+}
+class Allergie #FFF3E0 {
+  - idAllergie : int
+  - substance : String
+  - reaction : String
+  - severite : Severite
+}
+class RendezVous #FCE4EC {
+  - idRDV : int
+  - reference : String
+  - type : TypeRendezVous
+  - statut : StatutRendezVous
+  - motifPatient : String
+  - motifAnnulation : String
+  - prioritaireJusqua : DateHeure
+  - dateCreation : Date
+  + reporter() : void
+  + annuler() : void
+}
+class Consultation #FCE4EC {
+  - idConsultation : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - motif : String
+  - observations : String
+  - diagnostic : String
+  - traitement : String
+  - conclusion : String
+  - recommandations : String
+  - suiviNecessaire : boolean
+  - statut : StatutConsultation
+  - dateCloture : DateHeure
+  + cloturer() : void
+}
+class Prescription #FCE4EC {
+  - idPrescription : int
+  - medicament : String
+  - posologie : String
+  - duree : String
+}
+class Notification #FCE4EC {
+  - idNotification : int
+  - canal : CanalNotification
+  - type : TypeNotification
+  - destinataire : String
+  - sujet : String
+  - corps : String
+  - statut : StatutNotification
+  - dateEnvoi : DateHeure
+}
+
+Utilisateur <|-down- AgentAccueil
+Utilisateur <|-down- Medecin
+
+' Patient et dossier
+Patient "1..1" *-right- "1..1" DossierPatient : possede
+AgentAccueil "1..1" -down- "0..*" DossierPatient : ouvre
+DossierPatient "1..1" *-down- "0..*" Antecedent : contient
+DossierPatient "1..1" *-down- "0..*" Allergie : contient
+Medecin "1..1" -down- "0..*" Antecedent : saisit
+Medecin "1..1" -down- "0..*" Allergie : saisit
+
+' Rendez-vous
+DossierPatient "1..1" -right- "0..*" RendezVous : concerne
+Creneau "1..1" -down- "0..*" RendezVous : occupe <
+AgentAccueil "0..1" -down- "0..*" RendezVous : fixe
+Medecin "0..1" -down- "0..*" RendezVous : fixe (suivi)
+RendezVous "0..1" -- "0..1" RendezVous : remplace
+
+' Consultation
+RendezVous "1..1" -down- "0..1" Consultation : donne lieu a
+Consultation "0..1" -up- "0..*" RendezVous : programme (suivi)
+Consultation "1..1" *-down- "0..*" Prescription : prescrit
+
+' Notifications
+RendezVous "0..1" -right- "0..*" Notification : previent
+Patient "0..1" -- "0..*" Notification : recoit
+Utilisateur "0..1" -- "0..*" Notification : recoit
+AgentAccueil "0..1" -- "0..*" Notification : passe l'appel
+
+note right of RendezVous
+  Un rendez-vous est fixe soit par
+  un agent d'accueil, soit par un
+  medecin (suivi).
+  Un seul rendez-vous actif par creneau.
+end note
+
+@enduml

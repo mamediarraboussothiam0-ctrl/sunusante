@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Appels à passer » (accueil). -->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.accueil.AppelsController" spacing="16">
+    <Label text="Appels à passer" styleClass="titre"/>
+    <Label fx:id="consigne" styleClass="discret" wrapText="true" minHeight="-Infinity"/>
+    <Bandeau fx:id="bandeau"/>
+    <VBox fx:id="liste" spacing="12">
+        <ProgressIndicator/>
+    </VBox>
+</VBox>

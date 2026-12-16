@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Cadre de l'espace Accueil : menu latéral + zone de contenu où s'affichent les pages. -->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sn.sunusante.ui.accueil.EspaceAccueilController" styleClass="espace">
+    <fx:define>
+        <ToggleGroup fx:id="menu"/>
+    </fx:define>
+    <left>
+        <VBox spacing="6" prefWidth="240" styleClass="barre-laterale">
+            <Label text="SunuSanté" styleClass="logo"/>
+            <Label text="Accueil" styleClass="role-espace"/>
+            <VBox spacing="4">
+                <ToggleButton fx:id="entreeJournee" text="Aujourd'hui" toggleGroup="$menu" styleClass="entree-menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#journee">
+                    <graphic><FontIcon iconLiteral="mdal-event_note" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="entreePatients" text="Patients" toggleGroup="$menu" styleClass="entree-menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#patients">
+                    <graphic><FontIcon iconLiteral="mdmz-people" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="entreeNouveau" text="Nouveau patient" toggleGroup="$menu" styleClass="entree-menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#nouveauPatient">
+                    <graphic><FontIcon iconLiteral="mdmz-person_add" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="entreeSuivis" text="Suivis à programmer" toggleGroup="$menu" styleClass="entree-menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#suivis">
+                    <graphic><FontIcon iconLiteral="mdmz-update" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="entreeAppels" text="Appels à passer" toggleGroup="$menu" styleClass="entree-menu"
+                              maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#appels">
+                    <graphic><FontIcon iconLiteral="mdmz-phone_in_talk" iconSize="20" styleClass="icone"/></graphic>
+                </ToggleButton>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label fx:id="nomUtilisateur" styleClass="nom-utilisateur" wrapText="true"/>
+            <Button text="Se déconnecter" styleClass="bouton-menu" maxWidth="Infinity" onAction="#deconnecter">
+                <graphic><FontIcon iconLiteral="mdal-log_out" iconSize="18" styleClass="icone"/></graphic>
+            </Button>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fx:id="zone" fitToWidth="true" styleClass="sans-bordure"/>
+    </center>
+</BorderPane>

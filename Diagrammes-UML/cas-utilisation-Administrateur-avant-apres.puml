@@ -1,0 +1,190 @@
+@startuml CasUtilisation_Administrateur_Avant_Apres
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #2B6CB0
+skinparam usecase {
+  BackgroundColor #E1F5FE
+  BorderColor #2B6CB0
+}
+skinparam rectangle {
+  FontSize 16
+  FontStyle bold
+}
+
+title Cas d'utilisation Administrateur : AVANT (a gauche) et APRES (a droite)
+
+' ================= AVANT =================
+rectangle "AVANT (ancienne version)" as A_BLOC #FFF5F5 {
+  actor "Super\nadministrateur" as A_SA #FFCDD2
+  actor "Administrateur\ndelegue" as A_AD #FFCDD2
+  rectangle "SUNUSANTE" as A_SYS {
+    usecase "Consulter le tableau de bord" as A_TB #FFCDD2
+    usecase "Gerer le personnel medical" as A_PM #FFCDD2
+    usecase "Creation du compte medecin" as A_PM1
+    usecase "Modifier le profil du medecin" as A_PM2
+    usecase "Desactiver le profil du medecin" as A_PM3
+    usecase "Gerer les agents" as A_AG #FFCDD2
+    usecase "Creation du compte agent" as A_AG1
+    usecase "Modifier les informations" as A_AG2
+    usecase "Gerer les comptes" as A_CP #FFCDD2
+    usecase "Suspendre un compte" as A_CP1
+    usecase "Reactiver un compte" as A_CP2
+    usecase "Reinitialiser l'acces" as A_CP3
+    usecase "Gerer les specialites et services" as A_SS #FFCDD2
+    usecase "Ajout des specialites" as A_SS1
+    usecase "Ajout des services" as A_SS2
+    usecase "Gerer les parametres" as A_PA #FFCDD2
+    usecase "Consulter le journal d'audit" as A_JA #FFCDD2
+    usecase "Exporter le journal en CSV" as A_JA1
+    usecase "Creer un administrateur" as A_CA
+    usecase "Deleguer ses taches" as A_DE
+    usecase "Retirer la delegation" as A_RD
+    usecase "**S'authentifier**" as A_AUTH
+    usecase "Reinitialiser le mot de passe oublie" as A_MDP
+    usecase "Changer le mot de passe provisoire" as A_MDP2
+  }
+}
+
+' Fleche d'heritage dans le mauvais sens (ROUGE)
+A_SA <|-[#D32F2F,bold]- A_AD
+
+' Les 7 cas communs relies au Super administrateur (ROUGE)
+A_SA -[#D32F2F,bold]-> A_TB
+A_SA -[#D32F2F,bold]-> A_PM
+A_SA -[#D32F2F,bold]-> A_AG
+A_SA -[#D32F2F,bold]-> A_CP
+A_SA -[#D32F2F,bold]-> A_SS
+A_SA -[#D32F2F,bold]-> A_PA
+A_SA -[#D32F2F,bold]-> A_JA
+' Inchange (BLEU)
+A_SA --> A_CA
+A_SA --> A_DE
+A_SA --> A_RD
+
+' Inchange : extend et include
+A_PM <.. A_PM1 : <<extend>>
+A_PM <.. A_PM2 : <<extend>>
+A_PM <.. A_PM3 : <<extend>>
+A_AG <.. A_AG1 : <<extend>>
+A_AG <.. A_AG2 : <<extend>>
+A_CP <.. A_CP1 : <<extend>>
+A_CP <.. A_CP2 : <<extend>>
+A_CP <.. A_CP3 : <<extend>>
+A_SS <.. A_SS1 : <<extend>>
+A_SS <.. A_SS2 : <<extend>>
+A_JA <.. A_JA1 : <<extend>>
+A_TB ....> A_AUTH : <<include>>
+A_PM ....> A_AUTH : <<include>>
+A_AG ....> A_AUTH : <<include>>
+A_CP ....> A_AUTH : <<include>>
+A_SS ....> A_AUTH : <<include>>
+A_PA ....> A_AUTH : <<include>>
+A_JA ....> A_AUTH : <<include>>
+A_CA ....> A_AUTH : <<include>>
+A_DE ....> A_AUTH : <<include>>
+A_RD ....> A_AUTH : <<include>>
+A_AUTH <.. A_MDP : <<extend>>
+A_AUTH <.. A_MDP2 : <<extend>>
+
+note bottom of A_AD #FFCDD2
+  FAUX : l'Administrateur delegue herite
+  du Super administrateur, donc il
+  recevrait aussi Creer un administrateur,
+  Deleguer et Retirer la delegation.
+end note
+
+' ================= APRES =================
+rectangle "APRES (version corrigee)" as N_BLOC #F5FFF5 {
+  actor "Super\nadministrateur" as N_SA #C8E6C9
+  actor "Administrateur\ndelegue" as N_AD #C8E6C9
+  rectangle "SUNUSANTE " as N_SYS {
+    usecase "Consulter le tableau de bord" as N_TB #C8E6C9
+    usecase "Gerer le personnel medical" as N_PM #C8E6C9
+    usecase "Creation du compte medecin" as N_PM1
+    usecase "Modifier le profil du medecin" as N_PM2
+    usecase "Desactiver le profil du medecin" as N_PM3
+    usecase "Gerer les agents" as N_AG #C8E6C9
+    usecase "Creation du compte agent" as N_AG1
+    usecase "Modifier les informations" as N_AG2
+    usecase "Gerer les comptes" as N_CP #C8E6C9
+    usecase "Suspendre un compte" as N_CP1
+    usecase "Reactiver un compte" as N_CP2
+    usecase "Reinitialiser l'acces" as N_CP3
+    usecase "Gerer les specialites et services" as N_SS #C8E6C9
+    usecase "Ajout des specialites" as N_SS1
+    usecase "Ajout des services" as N_SS2
+    usecase "Gerer les parametres" as N_PA #C8E6C9
+    usecase "Consulter le journal d'audit" as N_JA #C8E6C9
+    usecase "Exporter le journal en CSV" as N_JA1
+    usecase "Creer un administrateur" as N_CA
+    usecase "Deleguer ses taches" as N_DE
+    usecase "Retirer la delegation" as N_RD
+    usecase "**S'authentifier**" as N_AUTH
+    usecase "Reinitialiser le mot de passe oublie" as N_MDP
+    usecase "Changer le mot de passe provisoire" as N_MDP2
+  }
+}
+
+' Fleche d'heritage dans le bon sens (VERT)
+N_AD <|-[#2E7D32,bold]- N_SA
+
+' Les 7 cas communs relies a l'Administrateur delegue (VERT)
+N_AD -[#2E7D32,bold]-> N_TB
+N_AD -[#2E7D32,bold]-> N_PM
+N_AD -[#2E7D32,bold]-> N_AG
+N_AD -[#2E7D32,bold]-> N_CP
+N_AD -[#2E7D32,bold]-> N_SS
+N_AD -[#2E7D32,bold]-> N_PA
+N_AD -[#2E7D32,bold]-> N_JA
+' Inchange (BLEU)
+N_SA --> N_CA
+N_SA --> N_DE
+N_SA --> N_RD
+
+' Inchange : extend et include
+N_PM <.. N_PM1 : <<extend>>
+N_PM <.. N_PM2 : <<extend>>
+N_PM <.. N_PM3 : <<extend>>
+N_AG <.. N_AG1 : <<extend>>
+N_AG <.. N_AG2 : <<extend>>
+N_CP <.. N_CP1 : <<extend>>
+N_CP <.. N_CP2 : <<extend>>
+N_CP <.. N_CP3 : <<extend>>
+N_SS <.. N_SS1 : <<extend>>
+N_SS <.. N_SS2 : <<extend>>
+N_JA <.. N_JA1 : <<extend>>
+N_TB ....> N_AUTH : <<include>>
+N_PM ....> N_AUTH : <<include>>
+N_AG ....> N_AUTH : <<include>>
+N_CP ....> N_AUTH : <<include>>
+N_SS ....> N_AUTH : <<include>>
+N_PA ....> N_AUTH : <<include>>
+N_JA ....> N_AUTH : <<include>>
+N_CA ....> N_AUTH : <<include>>
+N_DE ....> N_AUTH : <<include>>
+N_RD ....> N_AUTH : <<include>>
+N_AUTH <.. N_MDP : <<extend>>
+N_AUTH <.. N_MDP2 : <<extend>>
+
+note bottom of N_AD #C8E6C9
+  JUSTE : le Super administrateur herite
+  de l'Administrateur delegue. Il a les
+  7 cas communs, plus ses 3 cas reserves.
+end note
+
+' Place APRES a droite de AVANT
+A_AUTH -[hidden]-> N_AD
+A_MDP -[hidden]-> N_SA
+
+legend bottom
+  <b>Couleurs</b>
+  <color:#D32F2F><b>ROUGE</b></color> (a gauche) : ce qui etait faux avant
+  <color:#2E7D32><b>VERT</b></color> (a droite) : la correction
+  <color:#2B6CB0><b>BLEU</b></color> : inchange des deux cotes (dont S'authentifier,
+  les <<extend>> et les <<include>>)
+endlegend
+
+@enduml

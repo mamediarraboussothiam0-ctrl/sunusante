@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Tableau de bord » (administration). -->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.admin.TableauBordController" spacing="20">
+    <Label text="Tableau de bord" styleClass="titre"/>
+    <Bandeau fx:id="bandeau"/>
+    <FlowPane fx:id="indicateurs" hgap="16" vgap="16">
+        <ProgressIndicator/>
+    </FlowPane>
+    <VBox fx:id="delais" spacing="10" styleClass="carte">
+        <Label text="Délai moyen pour obtenir un rendez-vous (90 derniers jours)" styleClass="titre-carte"
+               wrapText="true" minHeight="-Infinity"/>
+    </VBox>
+</VBox>

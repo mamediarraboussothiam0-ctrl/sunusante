@@ -1,0 +1,46 @@
+@startuml CasUtilisation_Systeme
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #2B6CB0
+skinparam usecase {
+  BackgroundColor #E1F5FE
+  BorderColor #2B6CB0
+}
+skinparam rectangle {
+  BorderColor #2B6CB0
+  FontSize 16
+  FontStyle bold
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+
+title Diagramme de cas d'utilisation - Taches automatiques du systeme
+
+actor "Systeme\n(horloge)" as SYS
+
+rectangle "SUNUSANTE" {
+  usecase "Envoyer les rappels" as UC_RAP
+  usecase "Marquer absents les patients non venus" as UC_ABS
+}
+
+SYS --> UC_RAP
+SYS --> UC_ABS
+
+note right of UC_RAP
+  1er rappel : 24 h avant le rendez-vous (e-mail).
+  2e rappel : 3 h avant le rendez-vous (e-mail).
+  Patient qui prefere l'appel : un seul appel la veille,
+  ajoute a la liste "Appels a passer" de l'agent.
+end note
+
+note right of UC_ABS
+  Chaque soir : un rendez-vous confirme
+  sans arrivee du patient passe "absent".
+end note
+
+@enduml

@@ -1,0 +1,264 @@
+@startuml SunuSante_DiagrammeClasses_lisible
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam linetype ortho
+skinparam nodesep 80
+skinparam ranksep 110
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowFontSize 12
+skinparam ArrowColor #37474F
+skinparam ArrowThickness 1.3
+skinparam class {
+  BorderColor #37474F
+  FontStyle bold
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+hide empty members
+
+title <size:22>Diagramme de classes - SunuSante</size>
+
+' ===== Utilisateurs (bleu) =====
+abstract class Utilisateur #E3F2FD {
+  - idUtilisateur : int
+  - nom : String
+  - prenom : String
+  - email : String
+  - telephone : String
+  - motDePasseHache : String
+  - statut : StatutCompte
+  - tentativesEchouees : int
+  - verrouilleJusqua : DateHeure
+  - dateCreation : Date
+  + seConnecter() : boolean
+  + seDeconnecter() : void
+}
+class Medecin #E3F2FD {
+  - titre : Titre
+  - numeroOrdre : String
+  - dureeConsultation : int
+  - actif : boolean
+  + gererDisponibilite() : void
+  + realiserConsultation() : void
+}
+class AgentAccueil #E3F2FD {
+  + creerDossier() : void
+  + enregistrerRendezVous() : void
+}
+class SuperAdministrateur #E3F2FD {
+  + gererComptes() : void
+  + gererParametres() : void
+  + creerAdministrateur() : void
+  + deleguer(admin) : void
+  + retirerDelegation(admin) : void
+}
+class Administrateur #E3F2FD {
+  - delegationActive : boolean
+}
+
+' ===== Organisation (violet) =====
+class Specialite #F3E5F5 {
+  - idSpecialite : int
+  - libelle : String
+  - description : String
+  - motsCles : String
+  - sensible : boolean
+  - active : boolean
+}
+class Service #F3E5F5 {
+  - idService : int
+  - nom : String
+  - localisation : String
+  - telephone : String
+  - actif : boolean
+}
+
+' ===== Agenda du medecin (vert) =====
+class PlageDisponibilite #E8F5E9 {
+  - idPlage : int
+  - jour : JourSemaine
+  - heureDebut : Heure
+  - heureFin : Heure
+  - dureeMinutes : int
+  - valideDu : Date
+  - valideAu : Date
+  - active : boolean
+  + desactiver() : void
+}
+class Indisponibilite #E8F5E9 {
+  - idIndisponibilite : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - type : TypeIndisponibilite
+  - motif : String
+}
+class Creneau #E8F5E9 {
+  - idCreneau : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - statut : StatutCreneau
+  - motifBlocage : String
+  + estLibre() : boolean
+}
+
+' ===== Patient et dossier (orange) =====
+class Patient #FFF3E0 {
+  - idPatient : int
+  - nom : String
+  - prenom : String
+  - dateNaissance : Date
+  - precisionNaissance : PrecisionNaissance
+  - nin : String {unique}
+  - sexe : Sexe
+  - telephone : String
+  - email : String
+  - preferenceContact : CanalNotification
+  - adresse : String
+  - commune : String
+  - contactUrgenceNom : String
+  - contactUrgenceTel : String
+  - couverture : CouvertureType
+  - couvertureOrganisme : String
+}
+class DossierPatient #FFF3E0 {
+  - idDossier : int
+  - numeroDossier : String
+  - statut : StatutDossier
+  - identiteVerifieeLe : DateHeure
+  - dateCreation : Date
+  + valider() : void
+}
+class Antecedent #FFF3E0 {
+  - idAntecedent : int
+  - type : TypeAntecedent
+  - libelle : String
+  - details : String
+  - annee : int
+}
+class Allergie #FFF3E0 {
+  - idAllergie : int
+  - substance : String
+  - reaction : String
+  - severite : Severite
+}
+
+' ===== Rendez-vous et consultation (rose) =====
+class RendezVous #FCE4EC {
+  - idRDV : int
+  - reference : String
+  - type : TypeRendezVous
+  - statut : StatutRendezVous
+  - motifPatient : String
+  - motifAnnulation : String
+  - prioritaireJusqua : DateHeure
+  - dateCreation : Date
+  + reporter() : void
+  + annuler() : void
+}
+class Consultation #FCE4EC {
+  - idConsultation : int
+  - debut : DateHeure
+  - fin : DateHeure
+  - motif : String
+  - observations : String
+  - diagnostic : String
+  - traitement : String
+  - conclusion : String
+  - recommandations : String
+  - suiviNecessaire : boolean
+  - statut : StatutConsultation
+  - dateCloture : DateHeure
+  + cloturer() : void
+}
+class Prescription #FCE4EC {
+  - idPrescription : int
+  - medicament : String
+  - posologie : String
+  - duree : String
+}
+class Notification #FCE4EC {
+  - idNotification : int
+  - canal : CanalNotification
+  - type : TypeNotification
+  - destinataire : String
+  - sujet : String
+  - corps : String
+  - statut : StatutNotification
+  - dateEnvoi : DateHeure
+}
+
+' ===== Heritage =====
+Utilisateur <|-down- Medecin
+Utilisateur <|-down- AgentAccueil
+Utilisateur <|-down- SuperAdministrateur
+SuperAdministrateur <|-down- Administrateur
+
+' ===== Administration =====
+SuperAdministrateur "1..1" -up- "0..*" Utilisateur : est responsable de
+SuperAdministrateur "1..1" -down- "0..*" Administrateur : delegue a
+SuperAdministrateur "1..1" -- "0..*" Specialite : gere
+
+' ===== Medecin =====
+Specialite "1..1" -right- "0..*" Medecin : exerce <
+Service "1..1" -down- "0..*" Medecin : rattache a <
+Medecin "1..1" -down- "0..*" PlageDisponibilite : definit
+Medecin "1..1" -down- "0..*" Indisponibilite : declare
+Medecin "1..1" -down- "0..*" Creneau : propose
+
+' ===== Agenda =====
+PlageDisponibilite "0..1" -down- "0..*" Creneau : genere
+Indisponibilite "0..1" -down- "0..*" Creneau : bloque
+Service "1..1" -- "0..*" PlageDisponibilite : accueille
+Service "1..1" -- "0..*" Creneau : accueille
+
+' ===== Patient =====
+AgentAccueil "1..1" -down- "0..*" DossierPatient : ouvre
+Patient "1..1" *-right- "1..1" DossierPatient : possede
+DossierPatient "1..1" *-down- "0..*" Antecedent : contient
+DossierPatient "1..1" *-down- "0..*" Allergie : contient
+Medecin "1..1" -- "0..*" Antecedent : saisit
+Medecin "1..1" -- "0..*" Allergie : saisit
+
+' ===== Rendez-vous =====
+DossierPatient "1..1" -down- "0..*" RendezVous : concerne
+Creneau "1..1" -right- "0..*" RendezVous : occupe <
+AgentAccueil "0..1" -- "0..*" RendezVous : fixe
+Medecin "0..1" -- "0..*" RendezVous : fixe (suivi)
+RendezVous "0..1" -- "0..1" RendezVous : remplace
+RendezVous "1..1" -down- "0..1" Consultation : donne lieu a
+Consultation "0..1" -- "0..*" RendezVous : programme (suivi)
+Consultation "1..1" *-down- "0..*" Prescription : prescrit
+
+' ===== Notifications =====
+RendezVous "0..1" -right- "0..*" Notification : previent
+Patient "0..1" -- "0..*" Notification : recoit
+Utilisateur "0..1" -- "0..*" Notification : recoit
+AgentAccueil "0..1" -- "0..*" Notification : passe l'appel
+
+' ===== Regles =====
+note as Regles
+  **Regles**
+  1. Un rendez-vous est fixe soit par un agent d'accueil,
+      soit par un medecin (suivi).
+  2. Un seul rendez-vous actif par creneau.
+  3. Un creneau exceptionnel n'a pas de plage (0..1).
+  4. deleguer(), retirerDelegation() et creerAdministrateur()
+      sont reservees au super administrateur.
+  5. Le premier super administrateur est cree a l'installation.
+end note
+
+legend right
+  |= Couleur |= Partie |
+  |<#E3F2FD> | Utilisateurs |
+  |<#F3E5F5> | Organisation |
+  |<#E8F5E9> | Agenda du medecin |
+  |<#FFF3E0> | Patient et dossier |
+  |<#FCE4EC> | Rendez-vous et consultation |
+endlegend
+
+@enduml

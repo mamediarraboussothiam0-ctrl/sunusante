@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vue « Rendez-vous du jour » (accueil). Les lignes de la liste sont ajoutées par JourneeController. -->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import sn.sunusante.ui.composants.Bandeau?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sn.sunusante.ui.accueil.JourneeController" spacing="16">
+    <Label text="Rendez-vous du jour" styleClass="titre" wrapText="true" minHeight="-Infinity"/>
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <Label fx:id="date" styleClass="sous-titre"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualiser" styleClass="bouton-lien" onAction="#actualiser"/>
+    </HBox>
+    <Bandeau fx:id="bandeau"/>
+    <HBox spacing="16">
+        <VBox spacing="10" styleClass="carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="attendus" text="–" styleClass="compteur"/>
+            <Label text="Attendus" styleClass="discret"/>
+        </VBox>
+        <VBox spacing="10" styleClass="carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="arrives" text="–" styleClass="compteur"/>
+            <Label text="Arrivés" styleClass="discret"/>
+        </VBox>
+        <VBox spacing="10" styleClass="carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="vus" text="–" styleClass="compteur"/>
+            <Label text="Vus" styleClass="discret"/>
+        </VBox>
+    </HBox>
+    <VBox fx:id="liste" spacing="10" styleClass="carte">
+        <ProgressIndicator/>
+    </VBox>
+</VBox>

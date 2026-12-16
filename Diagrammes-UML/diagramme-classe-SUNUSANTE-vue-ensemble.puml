@@ -1,0 +1,90 @@
+@startuml SunuSante_VueEnsemble
+
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 80
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam ArrowFontSize 12
+skinparam ArrowColor #37474F
+skinparam ArrowThickness 1.3
+skinparam class {
+  BorderColor #37474F
+  FontStyle bold
+}
+hide members
+hide circle
+
+title <size:22>Diagramme de classes - SunuSante (vue d'ensemble)</size>
+
+abstract class Utilisateur #E3F2FD
+class Medecin #E3F2FD
+class AgentAccueil #E3F2FD
+class SuperAdministrateur #E3F2FD
+class Administrateur #E3F2FD
+class Specialite #F3E5F5
+class Service #F3E5F5
+class PlageDisponibilite #E8F5E9
+class Indisponibilite #E8F5E9
+class Creneau #E8F5E9
+class Patient #FFF3E0
+class DossierPatient #FFF3E0
+class Antecedent #FFF3E0
+class Allergie #FFF3E0
+class RendezVous #FCE4EC
+class Consultation #FCE4EC
+class Prescription #FCE4EC
+class Notification #FCE4EC
+
+Utilisateur <|-down- Medecin
+Utilisateur <|-down- AgentAccueil
+Utilisateur <|-down- SuperAdministrateur
+SuperAdministrateur <|-down- Administrateur
+
+SuperAdministrateur "1..1" -up- "0..*" Utilisateur : est responsable de
+SuperAdministrateur "1..1" -down- "0..*" Administrateur : delegue a
+SuperAdministrateur "1..1" -- "0..*" Specialite : gere
+
+Specialite "1..1" -right- "0..*" Medecin : exerce <
+Service "1..1" -down- "0..*" Medecin : rattache a <
+Medecin "1..1" -down- "0..*" PlageDisponibilite : definit
+Medecin "1..1" -down- "0..*" Indisponibilite : declare
+Medecin "1..1" -down- "0..*" Creneau : propose
+PlageDisponibilite "0..1" -down- "0..*" Creneau : genere
+Indisponibilite "0..1" -down- "0..*" Creneau : bloque
+Service "1..1" -- "0..*" PlageDisponibilite : accueille
+Service "1..1" -- "0..*" Creneau : accueille
+
+AgentAccueil "1..1" -down- "0..*" DossierPatient : ouvre
+Patient "1..1" *-right- "1..1" DossierPatient : possede
+DossierPatient "1..1" *-down- "0..*" Antecedent : contient
+DossierPatient "1..1" *-down- "0..*" Allergie : contient
+Medecin "1..1" -- "0..*" Antecedent : saisit
+Medecin "1..1" -- "0..*" Allergie : saisit
+
+DossierPatient "1..1" -down- "0..*" RendezVous : concerne
+Creneau "1..1" -right- "0..*" RendezVous : occupe <
+AgentAccueil "0..1" -- "0..*" RendezVous : fixe
+Medecin "0..1" -- "0..*" RendezVous : fixe (suivi)
+RendezVous "0..1" -- "0..1" RendezVous : remplace
+RendezVous "1..1" -down- "0..1" Consultation : donne lieu a
+Consultation "0..1" -- "0..*" RendezVous : programme (suivi)
+Consultation "1..1" *-down- "0..*" Prescription : prescrit
+
+RendezVous "0..1" -right- "0..*" Notification : previent
+Patient "0..1" -- "0..*" Notification : recoit
+Utilisateur "0..1" -- "0..*" Notification : recoit
+AgentAccueil "0..1" -- "0..*" Notification : passe l'appel
+
+legend right
+  |= Couleur |= Partie |
+  |<#E3F2FD> | Utilisateurs |
+  |<#F3E5F5> | Organisation |
+  |<#E8F5E9> | Agenda du medecin |
+  |<#FFF3E0> | Patient et dossier |
+  |<#FCE4EC> | Rendez-vous et consultation |
+endlegend
+
+@enduml

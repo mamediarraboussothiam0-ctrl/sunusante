@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Modélisation UML de SunuSanté</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  body { font-family: "Times New Roman", serif; font-size: 12pt; color: #000; line-height: 1.4; }
+  h1 { font-size: 20pt; text-align: center; margin: 0 0 6pt; }
+  h2 { font-size: 15pt; margin: 22pt 0 8pt; border-bottom: 1.5px solid #000; padding-bottom: 3pt; page-break-after: avoid; }
+  h3 { font-size: 13pt; margin: 14pt 0 6pt; page-break-after: avoid; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  ul, ol { margin: 0 0 7pt 18pt; padding: 0; }
+  li { margin-bottom: 3pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 11pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #000; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .figure { text-align: center; margin: 10pt 0 4pt; page-break-inside: avoid; }
+  .figure img { max-width: 100%; border: 1px solid #999; }
+  .legende { text-align: center; font-style: italic; font-size: 11pt; margin: 4pt 0 12pt; }
+  .encadre { border: 1px solid #000; padding: 7pt 9pt; margin: 8pt 0 12pt; page-break-inside: avoid; }
+  .oral { border-left: 3px solid #000; padding: 4pt 0 4pt 10pt; margin: 8pt 0 12pt; font-style: italic; page-break-inside: avoid; }
+  .saut { page-break-before: always; }
+  .couverture { text-align: center; padding-top: 70mm; }
+  .couverture .t1 { font-size: 26pt; font-weight: bold; margin-bottom: 10pt; }
+  .couverture .t2 { font-size: 15pt; margin-bottom: 30pt; }
+  .couverture .t3 { font-size: 12pt; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 10.5pt; }
+</style>
+</head>
+<body>
+
+<div class="couverture">
+  <div class="t1">Modélisation UML de SunuSanté</div>
+  <div class="t2">Diagramme de cas d'utilisation · Diagramme de classes · Diagrammes de séquence</div>
+  <div class="t3">Document de préparation à la soutenance<br>Projet Java Avancé — Licence 3 D2A — Hôpital Saint Jean de Dieu de Thiès</div>
+</div>
+
+<h2 class="saut">Introduction : pourquoi UML et comment nous avons travaillé</h2>
+<p><b>UML</b> (<i>Unified Modeling Language</i>, langage de modélisation unifié) est un langage graphique standard qui sert à décrire une application <b>avant et pendant</b> son développement. Contrairement à la méthode Merise (MCD, MLD, MPD), qui décrit surtout les <b>données</b>, UML décrit aussi les <b>acteurs</b>, les <b>objets</b> et le <b>déroulement des actions</b>. Il est donc mieux adapté à une application écrite en Java, un langage orienté objet.</p>
+<p>Nous avons retenu <b>trois diagrammes complémentaires</b>, chacun répondant à une question :</p>
+<table>
+  <tr><th>Diagramme</th><th>Question</th><th>Ce qu'il montre</th></tr>
+  <tr><td>Cas d'utilisation</td><td><b>Quoi ?</b></td><td>Ce que chaque acteur peut faire avec l'application (vue fonctionnelle).</td></tr>
+  <tr><td>Classes</td><td><b>Avec quoi ?</b></td><td>La structure de l'application : les classes, leurs attributs, leurs méthodes et leurs liens (vue statique).</td></tr>
+  <tr><td>Séquence</td><td><b>Comment ?</b></td><td>Le déroulement d'une action dans le temps, entre l'utilisateur et les couches de l'application (vue dynamique).</td></tr>
+</table>
+<div class="encadre"><b>Notre démarche.</b> Nous sommes partis de <b>l'application réelle</b> :
+<ul>
+  <li>les <b>acteurs</b> viennent des trois rôles de connexion (administrateur, agent d'accueil, médecin) ;</li>
+  <li>les <b>cas d'utilisation</b> viennent des menus et des boutons de chaque espace ;</li>
+  <li>les <b>classes</b> viennent des tables de la base MySQL et des classes Java du modèle ;</li>
+  <li>les <b>diagrammes de séquence</b> reprennent les vraies classes Java (contrôleurs, services, repositories) et les vraies méthodes appelées.</li>
+</ul>
+Les diagrammes sont donc <b>fidèles au code</b> : chaque élément dessiné existe dans l'application.</div>
+
+<!-- ===================== CAS D'UTILISATION ===================== -->
+<h2 class="saut">1. Le diagramme de cas d'utilisation</h2>
+<h3>1.1 Définition</h3>
+<p>Le diagramme de cas d'utilisation représente <b>les interactions entre les acteurs et le système</b>. Il montre, du point de vue de l'utilisateur, <b>les fonctionnalités offertes</b> par l'application, sans entrer dans le détail technique.</p>
+
+<div class="figure"><img src="Diagramme-cas-utilisation-SunuSante.png"></div>
+<div class="legende">Figure 1 — Diagramme de cas d'utilisation de SunuSanté</div>
+
+<h3>1.2 Les éléments du diagramme</h3>
+<table>
+  <tr><th>Élément</th><th>Dessin</th><th>Signification</th></tr>
+  <tr><td>Système</td><td>Grand rectangle « SunuSanté »</td><td>L'application. Tout ce qui est à l'intérieur est une fonctionnalité.</td></tr>
+  <tr><td>Acteur</td><td>Bonhomme à l'extérieur du rectangle</td><td>Une personne qui utilise l'application : Agent d'accueil, Médecin, Administrateur.</td></tr>
+  <tr><td>Cas d'utilisation</td><td>Ovale</td><td>Une action que l'acteur réalise avec l'application. Son nom commence toujours par un verbe.</td></tr>
+  <tr><td>Association</td><td>Trait plein</td><td>L'acteur réalise ce cas.</td></tr>
+  <tr><td>«include»</td><td>Flèche en pointillés</td><td>Le cas de départ <b>inclut toujours</b> le cas d'arrivée (obligatoire).</td></tr>
+  <tr><td>«extend»</td><td>Flèche en pointillés</td><td>Le cas de départ <b>étend parfois</b> le cas d'arrivée, sous une condition (facultatif).</td></tr>
+</table>
+<div class="encadre"><b>Le test pour choisir include ou extend :</b> « Est-ce que cela se produit <b>à chaque fois</b> ? »
+<ul><li>Oui, à chaque fois → <b>«include»</b>. Exemple : pour prendre un rendez-vous, il faut <b>toujours</b> être authentifié.</li>
+<li>Non, seulement dans certains cas → <b>«extend»</b>. Exemple : on change le mot de passe provisoire <b>seulement à la première connexion</b>.</li></ul>
+Sens des flèches : <b>include</b> part du cas principal vers le cas obligatoire ; <b>extend</b> part du cas facultatif vers le cas principal.</div>
+
+<h3>1.3 Les acteurs</h3>
+<p>Nous n'avons <b>pas utilisé d'héritage entre acteurs</b> : les trois acteurs sont indépendants, comme les trois profils réels de l'application. Ce qu'ils ont en commun (email, mot de passe) est représenté dans le diagramme de classes par la classe <b>Utilisateur</b>.</p>
+<table>
+  <tr><th>Acteur</th><th>Qui c'est</th><th>Ses cas d'utilisation</th></tr>
+  <tr><td>Agent d'accueil</td><td>Le personnel du guichet</td><td>Rechercher un patient, créer un dossier, prendre, déplacer et annuler un rendez-vous, marquer l'arrivée, traiter les appels à passer.</td></tr>
+  <tr><td>Médecin</td><td>Les spécialistes de l'hôpital</td><td>Gérer ses disponibilités, déclarer une absence, consulter son agenda et le dossier médical, réaliser une consultation, fixer le suivi, ajouter un addendum.</td></tr>
+  <tr><td>Administrateur</td><td>Le responsable de l'application</td><td>Gérer les comptes du personnel (et les suspendre), gérer les spécialités, modifier les paramètres, consulter le tableau de bord et le journal d'audit (et l'exporter).</td></tr>
+</table>
+<p><b>Le patient n'est pas un acteur</b> : il n'a pas de compte et n'utilise pas l'application. C'est le personnel qui agit pour lui ; il est seulement prévenu par e-mail ou par un appel de l'accueil.</p>
+
+<h3>1.4 Lecture détaillée</h3>
+<p><b>Au centre, « S'authentifier ».</b> Toutes les flèches en pointillés qui y arrivent sont des «include» : <b>aucune action n'est possible sans être connecté</b>. Deux cas facultatifs y sont rattachés par «extend» :</p>
+<ul><li><b>Réinitialiser le mot de passe oublié</b> [si le mot de passe est oublié] : un code est envoyé par e-mail, valable 15 minutes ;</li>
+<li><b>Changer le mot de passe provisoire</b> [à la première connexion] : la personne remplace le mot de passe donné par l'administrateur par le sien.</li></ul>
+<p><b>En haut, « Se déconnecter »</b> est relié aux trois acteurs, sans «include» : on est déjà connecté pour se déconnecter.</p>
+<table>
+  <tr><th>Relation</th><th>Type</th><th>Lecture</th></tr>
+  <tr><td>Prendre un rendez-vous → Rechercher un patient</td><td>include</td><td>On cherche toujours le patient avant de lui donner un rendez-vous.</td></tr>
+  <tr><td>Réaliser une consultation → Consulter le dossier médical</td><td>include</td><td>Le dossier s'ouvre toujours avec la consultation.</td></tr>
+  <tr><td>Fixer le rendez-vous de suivi → Réaliser une consultation</td><td>extend</td><td>Seulement si le patient doit revenir. Seul le médecin fixe le suivi.</td></tr>
+  <tr><td>Suspendre ou réactiver un compte → Gérer les comptes</td><td>extend</td><td>Action ponctuelle de l'administrateur.</td></tr>
+  <tr><td>Exporter le journal en CSV → Consulter le journal d'audit</td><td>extend</td><td>Seulement si l'administrateur veut un fichier.</td></tr>
+  <tr><td>Réinitialiser le mot de passe oublié → S'authentifier</td><td>extend</td><td>Seulement en cas d'oubli.</td></tr>
+  <tr><td>Changer le mot de passe provisoire → S'authentifier</td><td>extend</td><td>Seulement à la première connexion.</td></tr>
+</table>
+<div class="oral">« Notre diagramme de cas d'utilisation présente les trois acteurs de SunuSanté. Au centre, le cas S'authentifier est inclus par toutes les actions, car rien n'est accessible sans connexion. Les relations extend montrent les actions facultatives, comme fixer un rendez-vous de suivi ou réinitialiser un mot de passe oublié. Le patient n'est pas un acteur, car il n'utilise pas l'application. »</div>
+
+<!-- ===================== CLASSES ===================== -->
+<h2 class="saut">2. Le diagramme de classes</h2>
+<h3>2.1 Définition</h3>
+<p>Le diagramme de classes représente <b>la structure statique</b> de l'application : les classes, leurs attributs, leurs méthodes et les relations entre elles. Il fait le <b>pont entre l'analyse et le code Java</b> : chaque classe correspond à une classe Java du modèle et à une table de la base MySQL.</p>
+
+<div class="figure"><img src="Diagramme-classes-SunuSante.png"></div>
+<div class="legende">Figure 2 — Diagramme de classes de SunuSanté</div>
+
+<h3>2.2 Comment lire une classe</h3>
+<p>Chaque classe est une boîte en trois parties : <b>le nom</b> (en haut), <b>les attributs</b> (au milieu) et <b>les méthodes</b> (en bas). Le signe <code>-</code> signifie <b>privé</b> (l'attribut n'est accessible qu'à l'intérieur de la classe, c'est l'<b>encapsulation</b>) ; le signe <code>+</code> signifie <b>public</b>. Exemple : <code>- email : String</code> est un attribut privé de type texte ; <code>+ verifierMotDePasse() : boolean</code> est une méthode publique qui renvoie vrai ou faux.</p>
+
+<h3>2.3 Les trois types de relations</h3>
+<table>
+  <tr><th>Relation</th><th>Dessin</th><th>Sens</th><th>Exemple</th></tr>
+  <tr><td>Héritage (généralisation)</td><td>Flèche à triangle vide</td><td>« est un »</td><td>Un Médecin <b>est un</b> Utilisateur.</td></tr>
+  <tr><td>Composition</td><td>Losange plein, du côté du tout</td><td>« est composé de » : la partie disparaît avec le tout</td><td>Une Consultation <b>contient</b> ses Prescriptions.</td></tr>
+  <tr><td>Association</td><td>Trait simple</td><td>« est lié à »</td><td>Un AgentAccueil <b>prend</b> des RendezVous.</td></tr>
+</table>
+
+<h3>2.4 L'héritage : la classe Utilisateur</h3>
+<p><b>Utilisateur</b> est la <b>classe mère</b>. Elle regroupe ce qui est commun à tout le personnel : identifiant, email, téléphone, mot de passe haché, rôle, statut et date de dernière connexion. <b>Administrateur</b>, <b>AgentAccueil</b> et <b>Médecin</b> en <b>héritent</b> : ils possèdent automatiquement ces attributs, et ajoutent les leurs (nom, fonction, numéro d'ordre, durée de consultation…). L'héritage évite de répéter les mêmes attributs dans trois classes.</p>
+
+<h3>2.5 Les multiplicités</h3>
+<p>La multiplicité indique <b>combien d'objets</b> d'une classe sont liés à un objet de l'autre classe. Elle s'écrit au bout du trait, <b>du côté de la classe concernée</b>.</p>
+<table>
+  <tr><th>Notation</th><th>Signification</th></tr>
+  <tr><td>1</td><td>exactement un</td></tr>
+  <tr><td>0..1</td><td>zéro ou un</td></tr>
+  <tr><td>0..*</td><td>zéro ou plusieurs</td></tr>
+</table>
+<p>Dans une <b>composition</b>, la multiplicité du côté du losange est toujours <b>1</b> : la partie appartient à un seul tout.</p>
+<table>
+  <tr><th>Lien</th><th>Multiplicités</th><th>Lecture</th></tr>
+  <tr><td>Patient ◆ DossierPatient</td><td>1 — 1</td><td>Un patient possède un seul dossier.</td></tr>
+  <tr><td>DossierPatient ◆ Antecedent / Allergie</td><td>1 — 0..*</td><td>Un dossier contient des antécédents et des allergies.</td></tr>
+  <tr><td>DossierPatient — RendezVous</td><td>1 — 0..*</td><td>Un patient peut avoir plusieurs rendez-vous.</td></tr>
+  <tr><td>AgentAccueil — RendezVous (prend)</td><td>1 — 0..*</td><td>Un agent prend plusieurs rendez-vous.</td></tr>
+  <tr><td>Creneau — RendezVous (réserve)</td><td>1 — 0..1</td><td><b>Un créneau porte au plus un rendez-vous : pas de double réservation.</b></td></tr>
+  <tr><td>Medecin ◆ Creneau / PlageDisponibilite</td><td>1 — 0..*</td><td>Les créneaux et les plages appartiennent au médecin.</td></tr>
+  <tr><td>Medecin — Specialite / Service</td><td>0..* — 1</td><td>Un médecin pratique une spécialité et exerce dans un service.</td></tr>
+  <tr><td>Medecin — Indisponibilite</td><td>1 — 0..*</td><td>Les absences du médecin.</td></tr>
+  <tr><td>RendezVous — Consultation (donne lieu à)</td><td>1 — 0..1</td><td>Un rendez-vous donne au plus une consultation.</td></tr>
+  <tr><td>Consultation — RendezVous (programme le suivi)</td><td>0..1 — 0..1</td><td><b>La consultation peut fixer un rendez-vous de suivi : seul le médecin fixe le suivi.</b></td></tr>
+  <tr><td>Consultation ◆ Prescription / Addendum</td><td>1 — 0..*</td><td>L'ordonnance et les compléments datés.</td></tr>
+  <tr><td>RendezVous — Notification (déclenche)</td><td>1 — 0..*</td><td>Un rendez-vous déclenche des e-mails et des appels.</td></tr>
+  <tr><td>Utilisateur — JournalAudit (génère)</td><td>1 — 0..*</td><td>Chaque action sensible d'un utilisateur est tracée.</td></tr>
+</table>
+
+<h3>2.6 Les énumérations</h3>
+<p>Les boîtes marquées <b>«Enum»</b> sont des <b>listes de valeurs possibles</b>. Par exemple, l'attribut <code>statut : StatutRendezVous</code> ne peut prendre que les valeurs CONFIRME, ARRIVE, EN_CONSULTATION, TERMINE, ANNULE_PATIENT, ANNULE_MEDECIN, REPORTE ou ABSENT. Elles reprennent exactement les valeurs du code Java et des colonnes ENUM de la base.</p>
+
+<h3>2.7 Lien avec la base de données</h3>
+<p>Chaque classe correspond à une table qui existe déjà dans la base <code>sunusante</code> : Utilisateur → <code>compte_utilisateur</code>, Patient → <code>patient</code>, RendezVous → <code>rendez_vous</code>, Addendum → <code>consultation_addendum</code>, etc. La base compte 26 tables : 19 correspondent aux classes du diagramme, les 7 autres sont techniques (rôles, permissions, codes de vérification, paramètres, doublons, établissement, ancienne table des suivis) et ne sont pas représentées pour garder le diagramme lisible. <b>Le diagramme décrit l'existant : il ne modifie en rien la base.</b></p>
+<div class="oral">« Notre diagramme de classes est construit autour de la classe Utilisateur, dont héritent l'administrateur, l'agent d'accueil et le médecin. Le patient possède un dossier unique, relié par une composition. La classe RendezVous est au centre : la multiplicité 0..1 entre Créneau et RendezVous garantit qu'un créneau n'est réservé qu'une fois. La consultation contient son ordonnance et peut programmer un rendez-vous de suivi. »</div>
+
+<!-- ===================== SÉQUENCES ===================== -->
+<h2 class="saut">3. Les diagrammes de séquence</h2>
+<h3>3.1 Définition</h3>
+<p>Un diagramme de séquence montre <b>comment un cas d'utilisation se déroule dans le temps</b> : quels objets interviennent, quels messages ils s'échangent et dans quel ordre, ainsi que les différents scénarios possibles. Il fait le lien entre le diagramme de cas d'utilisation (le <b>quoi</b>) et le code (le <b>comment</b>).</p>
+<table>
+  <tr><th>Élément</th><th>Dessin</th><th>Signification</th></tr>
+  <tr><td>Acteur</td><td>Bonhomme en haut à gauche</td><td>Celui qui déclenche le scénario.</td></tr>
+  <tr><td>Participant</td><td>Boîte au nom souligné</td><td>Un objet de l'application : contrôleur (écran), service (logique métier), repository (accès aux données), base de données.</td></tr>
+  <tr><td>Ligne de vie</td><td>Ligne pointillée verticale</td><td>Le temps qui s'écoule, de haut en bas.</td></tr>
+  <tr><td>Message</td><td>Flèche pleine</td><td>Un appel : un objet demande quelque chose à un autre (souvent une méthode Java).</td></tr>
+  <tr><td>Retour</td><td>Flèche en pointillés</td><td>La réponse à un appel.</td></tr>
+  <tr><td>Message réflexif</td><td>Flèche qui revient sur la même ligne</td><td>L'objet fait un traitement lui-même.</td></tr>
+  <tr><td>Fragment « alt »</td><td>Cadre découpé par des pointillés</td><td>Plusieurs scénarios possibles, chacun avec sa condition entre crochets.</td></tr>
+  <tr><td>Fragment « opt »</td><td>Cadre simple</td><td>Une partie facultative, exécutée seulement si la condition est vraie.</td></tr>
+</table>
+<p>Les participants sont les <b>vraies couches de notre architecture MVC</b> : chaque couche ne parle qu'à celle d'en dessous (Contrôleur → Service → Repository → Base). Les noms (<code>AuthService</code>, <code>connecter()</code>, <code>parEmail()</code>…) sont ceux du code Java.</p>
+<p>Nous avons choisi <b>trois scénarios</b> qui couvrent les trois profils et tout le parcours du patient : la connexion, la prise de rendez-vous, puis la consultation avec le suivi.</p>
+
+<h3 class="saut">3.2 Séquence n°1 : S'authentifier</h3>
+<p><b>Pourquoi ce diagramme :</b> c'est le point d'entrée de l'application, utilisé par tous les acteurs. Il montre la sécurité : mot de passe jamais stocké en clair, mot de passe provisoire à changer, échecs enregistrés.</p>
+<div class="figure"><img src="Diagramme-sequence-1-S-authentifier.png"></div>
+<div class="legende">Figure 3 — Diagramme de séquence — Cas d'utilisation : S'authentifier</div>
+<ol>
+  <li>Le personnel saisit son email et son mot de passe sur l'écran de connexion.</li>
+  <li>Le <b>ConnexionController</b> appelle <code>AuthService.connecter(email, motDePasse)</code>.</li>
+  <li>L'<b>AuthService</b> demande le compte au <b>CompteRepository</b> avec <code>parEmail(email)</code>.</li>
+  <li>Le CompteRepository interroge la base de données (table <code>compte_utilisateur</code>).</li>
+  <li>et 6. La base renvoie la ligne, le repository renvoie l'objet <b>Compte</b>.</li>
+  <li value="7">L'AuthService vérifie le mot de passe en le comparant à l'empreinte <b>bcrypt</b> enregistrée.</li>
+</ol>
+<p><b>Fragment alt — trois issues :</b></p>
+<ul>
+  <li><b>[compte actif et mot de passe correct]</b> : la connexion est enregistrée, une <b>Session</b> est ouverte et l'espace correspondant au rôle s'affiche ;</li>
+  <li><b>[mot de passe provisoire : première connexion]</b> : l'écran « Première connexion » s'ouvre pour choisir un nouveau mot de passe ;</li>
+  <li><b>[identifiants invalides]</b> : l'échec est enregistré (après 5 échecs, le compte est verrouillé), une exception est levée et un message d'erreur s'affiche.</li>
+</ul>
+
+<h3 class="saut">3.3 Séquence n°2 : Prendre un rendez-vous</h3>
+<p><b>Pourquoi ce diagramme :</b> c'est la fonction principale de SunuSanté, celle qui remplace le carnet papier. Il montre la règle « pas de double réservation » et la notification automatique du patient.</p>
+<div class="figure"><img src="Diagramme-sequence-2-Prendre-un-rendez-vous.png"></div>
+<div class="legende">Figure 4 — Diagramme de séquence — Cas d'utilisation : Prendre un rendez-vous</div>
+<ol>
+  <li>L'agent d'accueil choisit la spécialité, le médecin et le jour.</li>
+  <li>à 8. Le contrôleur demande au <b>ReservationService</b> les créneaux libres (<code>creneauxDuJour</code>), qui les lit dans la base via le <b>RendezVousRepository</b>. Les heures libres s'affichent.</li>
+  <li value="9">L'agent choisit l'heure et confirme.</li>
+  <li>Le contrôleur appelle <code>reserver(patientId, creneauId, motif)</code>.</li>
+  <li>et 12. Le service <b>verrouille le créneau</b> dans la base (<code>SELECT … FOR UPDATE</code>) : pendant la réservation, aucun autre guichet ne peut le prendre.</li>
+</ol>
+<p><b>Fragment alt — deux issues :</b></p>
+<ul>
+  <li><b>[créneau encore libre]</b> : le rendez-vous est créé (<code>INSERT INTO rendez_vous</code>), le <b>NotificationService</b> prépare l'e-mail de confirmation, et la confirmation avec la référence s'affiche ;</li>
+  <li><b>[créneau déjà réservé par un autre guichet]</b> : une exception « créneau indisponible » est levée et un message d'erreur s'affiche.</li>
+</ul>
+
+<h3 class="saut">3.4 Séquence n°3 : Réaliser une consultation et fixer le suivi</h3>
+<p><b>Pourquoi ce diagramme :</b> il termine le parcours du patient et montre la règle « seul le médecin fixe le suivi » : le rendez-vous de suivi est réservé automatiquement, sans intervention de l'accueil.</p>
+<div class="figure"><img src="Diagramme-sequence-3-Consultation-et-suivi.png"></div>
+<div class="legende">Figure 5 — Diagramme de séquence — Cas d'utilisation : Réaliser une consultation et fixer le suivi</div>
+<ol>
+  <li>Le médecin clique « Consulter » pour un patient arrivé.</li>
+  <li>et 3. Le <b>ConsultationService</b> démarre la consultation (<code>demarrer(rdvId)</code>) : elle est créée et le rendez-vous passe à « En consultation ».</li>
+  <li value="4">et 5. Le médecin saisit le motif, le diagnostic et l'ordonnance, coche « Suivi » avec le délai « 1 mois », puis clôture.</li>
+  <li value="6">et 7. Le contrôleur appelle <code>cloturer(...)</code> : la consultation est enregistrée et clôturée ; elle ne sera plus modifiable (seulement un addendum).</li>
+</ol>
+<p><b>Fragment opt — [un suivi par délai est demandé] :</b></p>
+<ul>
+  <li>8. et 9. l'<b>AgendaService</b> ouvre l'agenda du médecin jusqu'à la date voulue en générant les créneaux manquants ;</li>
+  <li>10. et 11. le service cherche le <b>premier créneau libre</b> à partir de cette date ;</li>
+  <li>12. et 13. le <b>rendez-vous de SUIVI</b> est créé dans la base.</li>
+</ul>
+<p>14. et 15. Le médecin voit la fenêtre « Rendez-vous de suivi fixé le … » et donne la date au patient.</p>
+<div class="oral">« Le diagramme de séquence décrit le déroulement d'un cas d'utilisation dans le temps. Ses lignes de vie sont nos couches MVC : contrôleur, service, repository et base de données. Les fragments alt et opt montrent les différents scénarios : par exemple, si deux guichets réservent le même créneau, un seul réussit grâce au verrouillage dans la base. »</div>
+
+<!-- ===================== SYNTHÈSE ===================== -->
+<h2 class="saut">4. Synthèse et questions possibles du jury</h2>
+<p>Les trois diagrammes se complètent : le diagramme de <b>cas d'utilisation</b> dit <b>ce que</b> chaque acteur peut faire ; le diagramme de <b>classes</b> montre <b>avec quels objets</b> l'application le réalise ; les diagrammes de <b>séquence</b> montrent <b>comment</b> ces objets collaborent, étape par étape.</p>
+<table>
+  <tr><th>Question</th><th>Réponse</th></tr>
+  <tr><td>Pourquoi UML plutôt que Merise ?</td><td>UML décrit aussi les acteurs, les objets et le comportement, ce qui correspond mieux à une application orientée objet en Java.</td></tr>
+  <tr><td>Différence entre include et extend ?</td><td>include : toujours exécuté (obligatoire). extend : exécuté seulement sous une condition (facultatif).</td></tr>
+  <tr><td>Pourquoi le patient n'est-il pas un acteur ?</td><td>Il n'a pas de compte et n'utilise pas l'application ; le personnel agit pour lui.</td></tr>
+  <tr><td>Pourquoi un héritage dans le diagramme de classes ?</td><td>Administrateur, agent et médecin partagent email, mot de passe, rôle et statut : on les met une seule fois dans Utilisateur.</td></tr>
+  <tr><td>Différence entre composition et association ?</td><td>Composition : la partie disparaît avec le tout (une prescription sans consultation n'a pas de sens). Association : simple lien entre objets indépendants.</td></tr>
+  <tr><td>Comment évitez-vous la double réservation ?</td><td>Multiplicité 0..1 entre Créneau et RendezVous, et verrouillage du créneau dans une transaction (séquence n°2).</td></tr>
+  <tr><td>Pourquoi « 1 » du côté du losange ?</td><td>Dans une composition, la partie appartient toujours à un seul tout.</td></tr>
+  <tr><td>Les classes correspondent-elles à la base ?</td><td>Oui : chaque classe correspond à une table MySQL existante ; les tables techniques ne sont pas représentées.</td></tr>
+</table>
+
+</body>
+</html>
